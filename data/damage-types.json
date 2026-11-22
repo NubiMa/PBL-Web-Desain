@@ -1,0 +1,42 @@
+[
+  {
+    "id": "pothole",
+    "name": "Jalan Berlubang (Pothole)",
+    "category": "Struktural",
+    "severity": "Tinggi",
+    "description": "Cekungan atau rongga pada lapisan permukaan aspal dengan kedalaman variatif, umumnya dipicu oleh rembesan air hujan dan tekanan beban kendaraan berat.",
+    "hazardNotice": "Berisiko tinggi menyebabkan kecelakaan fatal bagi pengendara roda dua, terutama saat lubang tergenang air hujan.",
+    "icon": "alert-octagon",
+    "imageUrl": "https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "alligator-crack",
+    "name": "Aspal Retak Buaya (Alligator Cracking)",
+    "category": "Permukaan",
+    "severity": "Sedang",
+    "description": "Serangkaian retakan saling terhubung membentuk pola heksagonal menyerupai kulit buaya, menandakan kegagalan struktural pada fondasi jalan.",
+    "hazardNotice": "Dapat berkembang menjadi lubang besar jika tidak segera dilapisi ulang (overlay) oleh instansi terkait.",
+    "icon": "git-commit",
+    "imageUrl": "https://images.unsplash.com/photo-1578328819058-b69f3a3b0f6b?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "subsidence",
+    "name": "Jalan Amblas & Bergelombang (Rutting)",
+    "category": "Pondasi",
+    "severity": "Tinggi",
+    "description": "Deformasi permukaan jalan berupa penurunan kontur melintang atau bekas lintasan roda kendaraan berat yang memicu ketidakrataan jalan.",
+    "hazardNotice": "Menyebabkan kendaraan oleng pada kecepatan sedang hingga tinggi, membahayakan kestabilan pengendara motor.",
+    "icon": "trending-down",
+    "imageUrl": "https://images.unsplash.com/photo-1508873696983-2df5293cb32f?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "peeling-asphalt",
+    "name": "Aspal Mengelupas & Tergerus (Ravelling)",
+    "category": "Permukaan",
+    "severity": "Rendah",
+    "description": "Pelepasan butiran agregat batu dan aspal akibat hilangnya daya ikat material pengikat karena genangan air atau penuaan aspal.",
+    "hazardNotice": "Menghasilkan kerikil lepas yang licin dan berisiko terlempar mengenai pengendara lain di belakang.",
+    "icon": "layers",
+    "imageUrl": "https://images.unsplash.com/photo-1541888946425-d0fbb186c5f7?auto=format&fit=crop&w=800&q=80"
+  }
+]

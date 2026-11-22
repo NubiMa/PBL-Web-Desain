@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lapor Kerusakan Jalan Sidoarjo | Tugas Akhir Workshop Desain Web PENS</title>
+  <meta name="description" content="Website pelaporan dan informasi kerusakan jalan di wilayah Kabupaten Sidoarjo.">
+  
+  <!-- Font Eksternal -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Stylesheet Utama -->
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+  <!-- ==================== HEADER & NAVBAR ==================== -->
+  <header class="site-header" id="header">
+    <div class="container header-container">
+      <a href="#beranda" class="brand-logo">
+        <span class="brand-tag">SDA</span>
+        <div class="brand-text">
+          <span class="brand-title">Lapor Jalan Sidoarjo</span>
+          <span class="brand-sub">Sistem Informasi Kerusakan Jalan</span>
+        </div>
+      </a>
+
+      <!-- Menu Navigasi -->
+      <nav class="nav-menu" id="nav-menu">
+        <ul class="nav-list">
+          <li><a href="#beranda" class="nav-link active">Beranda</a></li>
+          <li><a href="#tentang" class="nav-link">Tentang</a></li>
+          <li><a href="#katalog" class="nav-link">Jenis Kerusakan</a></li>
+          <li><a href="#laporan-warga" class="nav-link">Laporan Masuk</a></li>
+          <li><a href="#formulir-lapor" class="nav-link">Formulir Lapor</a></li>
+          <li><a href="#kontak" class="nav-link">Kontak</a></li>
+        </ul>
+        <div class="nav-action">
+          <a href="#formulir-lapor" class="btn btn-primary btn-sm">
+            <span>Lapor Sekarang</span>
+            <i data-lucide="arrow-right" class="icon-inline"></i>
+          </a>
+        </div>
+      </nav>
+
+      <!-- Tombol Hamburger Mobile -->
+      <button type="button" class="mobile-toggle" id="mobile-toggle" aria-label="Buka menu navigasi">
+        <i data-lucide="menu"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== KONTEN UTAMA ==================== -->
+  <main id="main-content">
+
+    <!-- HERO SECTION -->
+    <section class="hero-section" id="beranda">
+      <div class="container">
+        <div class="hero-grid">
+          
+          <div class="hero-content">
+            <span class="section-label">Wilayah Kabupaten Sidoarjo</span>
+            <h1 class="hero-title">
+              Pelaporan Kerusakan Jalan di Wilayah Sidoarjo
+            </h1>
+            <p class="hero-lead">
+              Media informasi dan pelaporan partisipatif masyarakat untuk mendokumentasikan jalan berlubang, aspal retak, atau jalan amblas di 18 kecamatan Sidoarjo agar dapat segera ditangani oleh instansi terkait.
+            </p>
+            <div class="hero-actions">
+              <a href="#formulir-lapor" class="btn btn-primary">
+                <span>Isi Formulir Laporan</span>
+                <i data-lucide="edit-3" class="icon-inline"></i>
+              </a>
+              <a href="#laporan-warga" class="btn btn-secondary">
+                <span>Lihat Laporan Warga</span>
+                <i data-lucide="list" class="icon-inline"></i>
+              </a>
+            </div>
+
+            <!-- Metric Highlight Bar -->
+            <div class="hero-stats-row">
+              <div class="stat-box">
+                <span class="stat-val">18</span>
+                <span class="stat-desc">Kecamatan Terjangkau</span>
+              </div>
+              <div class="stat-divider"></div>
+              <div class="stat-box">
+                <span class="stat-val">Terbuka</span>
+                <span class="stat-desc">Transparan untuk Publik</span>
+              </div>
+              <div class="stat-divider"></div>
+              <div class="stat-box">
+                <span class="stat-val">Cepat</span>
+                <span class="stat-desc">Verifikasi Bukti Foto</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Image Card -->
+          <div class="hero-image-box">
+            <div class="hero-image-header">
+              <span class="header-tag">KONDISI JALAN SIDOARJO</span>
+              <span class="header-loc">KEC. WARU</span>
+            </div>
+            <img src="https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?auto=format&fit=crop&w=800&q=80" 
+                 alt="Kondisi jalan aspal berlubang" 
+                 class="hero-img">
+            <div class="hero-image-caption">
+              <strong>Dokumentasi Lapangan:</strong> Jalan berlubang di Jl. Raya Waru yang rawan memicu kecelakaan kendaraan roda dua saat musim hujan.
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION TENTANG KAMI -->
+    <section class="section about-section" id="tentang">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">Latar Belakang</span>
+          <h2 class="section-title">Tentang Website Ini</h2>
+          <p class="section-subtitle">
+            Jalan merupakan fasilitas umum yang sangat penting untuk aktivitas warga. Namun di beberapa area Sidoarjo, jalan berlubang dan aspal retak masih sering dijumpai dan berisiko menimbulkan kecelakaan.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <div class="simple-card">
+            <div class="card-num">1</div>
+            <h3 class="card-title">Penyampaian Cepat</h3>
+            <p class="card-text">
+              Masyarakat dapat langsung mengisi lokasi jalan yang rusak, memilih kecamatan, dan menuliskan deskripsi kondisi lapangan tanpa prosedur yang rumit.
+            </p>
+          </div>
+
+          <div class="simple-card">
+            <div class="card-num">2</div>
+            <h3 class="card-title">Disertai Bukti Foto</h3>
+            <p class="card-text">
+              Pengguna dapat melampirkan foto kondisi jalan sebagai bukti nyata agar tingkat kerusakan dan kedalaman lubang jalan dapat dinilai dengan jelas.
+            </p>
+          </div>
+
+          <div class="simple-card">
+            <div class="card-num">3</div>
+            <h3 class="card-title">Terbuka untuk Publik</h3>
+            <p class="card-text">
+              Semua laporan yang masuk dapat dilihat bersama oleh warga lain untuk mengetahui titik-titik jalan yang perlu diwaspadai saat melintas.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION KATALOG JENIS KERUSAKAN JALAN -->
+    <section class="section catalog-section" id="katalog">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">Informasi Kerusakan Jalan</span>
+          <h2 class="section-title">Jenis-Jenis Kerusakan Jalan</h2>
+          <p class="section-subtitle">
+            Berikut adalah jenis kerusakan jalan yang umum ditemukan di Sidoarjo beserta karakteristik dan tingkat bahayanya.
+          </p>
+        </div>
+
+        <div class="catalog-grid">
+          
+          <!-- Card 1: Jalan Berlubang -->
+          <div class="damage-card">
+            <div class="damage-img-box">
+              <img src="https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?auto=format&fit=crop&w=800&q=80" alt="Jalan Berlubang">
+            </div>
+            <div class="damage-info">
+              <h3 class="damage-title">1. Jalan Berlubang (Pothole)</h3>
+              <p class="damage-desc">
+                Cekungan berlubang pada permukaan aspal yang terbentuk karena air merembes ke bawah pondasi jalan lalu tertekan oleh beban kendaraan berat.
+              </p>
+              <div class="damage-meta">
+                <span class="meta-item">Kategori: Struktural</span>
+                <span class="meta-item badge-danger">Bahaya: Tinggi</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: Aspal Retak Buaya -->
+          <div class="damage-card">
+            <div class="damage-img-box">
+              <img src="https://images.unsplash.com/photo-1578328819058-b69f3a3b0f6b?auto=format&fit=crop&w=800&q=80" alt="Aspal Retak Buaya">
+            </div>
+            <div class="damage-info">
+              <h3 class="damage-title">2. Aspal Retak (Alligator Cracking)</h3>
+              <p class="damage-desc">
+                Pola retakan saling menyambung menyerupai kulit buaya. Disebabkan oleh kelelahan pondasi jalan akibat volume kendaraan yang melebihi kapasitas beban.
+              </p>
+              <div class="damage-meta">
+                <span class="meta-item">Kategori: Permukaan</span>
+                <span class="meta-item badge-warning">Bahaya: Sedang</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3: Jalan Amblas / Bergelombang -->
+          <div class="damage-card">
+            <div class="damage-img-box">
+              <img src="https://images.unsplash.com/photo-1508873696983-2df5293cb32f?auto=format&fit=crop&w=800&q=80" alt="Jalan Amblas dan Bergelombang">
+            </div>
+            <div class="damage-info">
+              <h3 class="damage-title">3. Jalan Amblas & Bergelombang</h3>
+              <p class="damage-desc">
+                Penurunan kontur jalan pada jalur roda kendaraan berat. Sangat berbahaya bagi pengendara roda dua karena dapat membuat stang motor oleng tiba-tiba.
+              </p>
+              <div class="damage-meta">
+                <span class="meta-item">Kategori: Pondasi</span>
+                <span class="meta-item badge-danger">Bahaya: Tinggi</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 4: Aspal Mengelupas -->
+          <div class="damage-card">
+            <div class="damage-img-box">
+              <img src="https://images.unsplash.com/photo-1541888946425-d0fbb186c5f7?auto=format&fit=crop&w=800&q=80" alt="Aspal Mengelupas">
+            </div>
+            <div class="damage-info">
+              <h3 class="damage-title">4. Aspal Mengelupas (Ravelling)</h3>
+              <p class="damage-desc">
+                Lapisan aspal terkelupas sehingga kerikil terlepas dan berserakan di jalan. Menyebabkan permukaan jalan licin saat kendaraan melakukan pengereman.
+              </p>
+              <div class="damage-meta">
+                <span class="meta-item">Kategori: Permukaan</span>
+                <span class="meta-item badge-neutral">Bahaya: Rendah</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION FORMULIR PELAPORAN -->
+    <section class="section form-section" id="formulir-lapor">
+      <div class="container">
+        
+        <div class="form-layout">
+          
+          <div class="form-intro">
+            <span class="section-label">Formulir Pengaduan</span>
+            <h2 class="section-title">Formulir Pelaporan Kerusakan Jalan</h2>
+            <p class="form-desc">
+              Silakan isi formulir di bawah ini dengan data yang sebenarnya. Laporan yang Anda kirimkan akan langsung tercatat dan dapat dilihat pada bagian laporan warga.
+            </p>
+
+            <div class="form-help-box">
+              <h4 class="help-title">Panduan Pengisian:</h4>
+              <ul class="help-list">
+                <li>Tulis nama jalan dengan jelas beserta patokan terdekat.</li>
+                <li>Pilih nama kecamatan di wilayah Kabupaten Sidoarjo.</li>
+                <li>Lampirkan foto kondisi jalan yang rusak agar mudah diverifikasi.</li>
+                <li>Tuliskan keterangan mengenai posisi kerusakan (lajur kiri atau kanan).</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="form-box">
+            <form id="report-form" novalidate>
+              
+              <!-- Nama Pelapor -->
+              <div class="form-group">
+                <label for="reporter-name" class="form-label">Nama Pelapor <span class="req">*</span></label>
+                <input type="text" id="reporter-name" name="reporterName" class="form-input" placeholder="Masukkan nama Anda..." required>
+                <span class="err-text" id="err-name">Nama pelapor wajib diisi.</span>
+              </div>
+
+              <!-- Kecamatan -->
+              <div class="form-group">
+                <label for="subdistrict" class="form-label">Kecamatan di Sidoarjo <span class="req">*</span></label>
+                <select id="subdistrict" name="subdistrict" class="form-input" required>
+                  <option value="" disabled selected>-- Pilih Kecamatan --</option>
+                  <option value="Balongbendo">Balongbendo</option>
+                  <option value="Buduran">Buduran</option>
+                  <option value="Candi">Candi</option>
+                  <option value="Gedangan">Gedangan</option>
+                  <option value="Jabon">Jabon</option>
+                  <option value="Krembung">Krembung</option>
+                  <option value="Krian">Krian</option>
+                  <option value="Prambon">Prambon</option>
+                  <option value="Porong">Porong</option>
+                  <option value="Sedati">Sedati</option>
+                  <option value="Sidoarjo Kota">Sidoarjo Kota</option>
+                  <option value="Sukodono">Sukodono</option>
+                  <option value="Taman">Taman</option>
+                  <option value="Tanggulangin">Tanggulangin</option>
+                  <option value="Tarik">Tarik</option>
+                  <option value="Tulangan">Tulangan</option>
+                  <option value="Waru">Waru</option>
+                  <option value="Wonoayu">Wonoayu</option>
+                </select>
+                <span class="err-text" id="err-subdistrict">Pilih salah satu kecamatan.</span>
+              </div>
+
+              <!-- Nama Jalan & Patokan -->
+              <div class="form-group">
+                <label for="street-location" class="form-label">Nama Jalan & Patokan Lokasi <span class="req">*</span></label>
+                <input type="text" id="street-location" name="streetLocation" class="form-input" placeholder="Contoh: Jl. Raya Waru, dekat Halte Bus" required>
+                <span class="err-text" id="err-street">Nama jalan dan patokan wajib diisi.</span>
+              </div>
+
+              <!-- Jenis Kerusakan -->
+              <div class="form-group">
+                <label for="damage-type" class="form-label">Jenis Kerusakan <span class="req">*</span></label>
+                <select id="damage-type" name="damageType" class="form-input" required>
+                  <option value="" disabled selected>-- Pilih Jenis Kerusakan --</option>
+                  <option value="Jalan Berlubang">Jalan Berlubang (Pothole)</option>
+                  <option value="Aspal Retak">Aspal Retak (Alligator Cracking)</option>
+                  <option value="Jalan Amblas">Jalan Amblas & Bergelombang</option>
+                  <option value="Aspal Mengelupas">Aspal Mengelupas</option>
+                </select>
+                <span class="err-text" id="err-type">Pilih jenis kerusakan.</span>
+              </div>
+
+              <!-- Deskripsi Kondisi Jalan -->
+              <div class="form-group">
+                <label for="description" class="form-label">Deskripsi Kondisi Jalan <span class="req">*</span></label>
+                <textarea id="description" name="description" rows="4" class="form-input" placeholder="Jelaskan ukuran lubang atau panjang retakan, serta risikonya bagi pengendara..." required></textarea>
+                <span class="err-text" id="err-desc">Deskripsi kondisi jalan minimal 10 karakter.</span>
+              </div>
+
+              <!-- Upload Foto -->
+              <div class="form-group">
+                <label class="form-label">Foto Bukti Kerusakan <span class="req">*</span></label>
+                <div class="file-upload-box" id="file-dropzone">
+                  <input type="file" id="photo-file" accept="image/*" class="file-input-field">
+                  <div class="upload-placeholder" id="upload-hint">
+                    <i data-lucide="camera" class="icon-md"></i>
+                    <span>Klik atau seret foto ke sini</span>
+                    <small>Format JPG/PNG (Maks 2MB)</small>
+                  </div>
+                  <!-- Preview Box -->
+                  <div class="upload-preview" id="upload-preview" style="display: none;">
+                    <img id="preview-image" src="" alt="Pratinjau Foto">
+                    <button type="button" class="btn btn-secondary btn-xs" id="btn-cancel-photo">Ganti Foto</button>
+                  </div>
+                </div>
+                <span class="err-text" id="err-photo">Wajib mengunggah minimal satu foto.</span>
+              </div>
+
+              <!-- Tombol Kirim -->
+              <div class="form-action">
+                <button type="submit" class="btn btn-primary btn-block" id="btn-submit">
+                  <span>Kirim Laporan</span>
+                  <i data-lucide="send" class="icon-inline"></i>
+                </button>
+              </div>
+
+            </form>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION LAPORAN WARGA (PUBLIC FEED) -->
+    <section class="section reports-section" id="laporan-warga">
+      <div class="container">
+        
+        <div class="section-header">
+          <span class="section-label">Data Publik</span>
+          <h2 class="section-title">Laporan Kerusakan Jalan Masuk</h2>
+          <p class="section-subtitle">
+            Daftar laporan kondisi jalan yang telah dimasukkan oleh masyarakat di Sidoarjo.
+          </p>
+        </div>
+
+        <!-- Filter Sederhana -->
+        <div class="filter-wrapper">
+          <span class="filter-title">Filter:</span>
+          <div class="filter-group">
+            <button type="button" class="btn-filter active" data-category="all">Semua</button>
+            <button type="button" class="btn-filter" data-category="Jalan Berlubang">Jalan Berlubang</button>
+            <button type="button" class="btn-filter" data-category="Aspal Retak">Aspal Retak</button>
+            <button type="button" class="btn-filter" data-category="Jalan Amblas">Jalan Amblas</button>
+            <button type="button" class="btn-filter" data-category="Aspal Mengelupas">Aspal Mengelupas</button>
+          </div>
+        </div>
+
+        <!-- Grid Kartu Laporan Sederhana -->
+        <div class="reports-container" id="reports-list">
+          
+          <!-- Sample Report 1 -->
+          <div class="report-card" data-category="Jalan Berlubang" 
+               data-title="Jalan Berlubang di Waru"
+               data-location="Jl. Raya Waru No. 12, Kec. Waru"
+               data-landmark="Depan Halte Bus Primagama"
+               data-reporter="Fadhil Maulana"
+               data-status="Dalam Penanganan"
+               data-date="20 November 2026"
+               data-img="https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?auto=format&fit=crop&w=800&q=80"
+               data-desc="Lubang jalan sedalam 10 cm dengan diameter sekitar 50 cm di lajur kiri. Sering tergenang air saat hujan deras dan membahayakan motor.">
+            <div class="report-img-frame">
+              <img src="https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?auto=format&fit=crop&w=800&q=80" alt="Jalan Berlubang di Waru">
+            </div>
+            <div class="report-content">
+              <div class="report-header-line">
+                <span class="badge badge-process">Dalam Penanganan</span>
+                <span class="report-date">20 Nov 2026</span>
+              </div>
+              <h3 class="report-title">Jl. Raya Waru (Kec. Waru)</h3>
+              <p class="report-type">Jenis: Jalan Berlubang</p>
+              <p class="report-desc">Lubang jalan sedalam 10 cm dengan diameter sekitar 50 cm di lajur kiri dekat halte bus.</p>
+              <div class="report-footer-line">
+                <span class="report-reporter">Pelapor: Fadhil Maulana</span>
+                <button type="button" class="btn-detail">Lihat Detail</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sample Report 2 -->
+          <div class="report-card" data-category="Jalan Amblas"
+               data-title="Jalan Amblas di Gedangan"
+               data-location="Jl. Raya Gedangan, Kec. Gedangan"
+               data-landmark="Dekat Perlintasan Kereta Api"
+               data-reporter="Budi Santoso"
+               data-status="Sedang Ditinjau"
+               data-date="19 November 2026"
+               data-img="https://images.unsplash.com/photo-1508873696983-2df5293cb32f?auto=format&fit=crop&w=800&q=80"
+               data-desc="Aspal amblas dan bergelombang parah akibat sering dilalui truk muatan berat. Banyak motor oleng saat lewat.">
+            <div class="report-img-frame">
+              <img src="https://images.unsplash.com/photo-1508873696983-2df5293cb32f?auto=format&fit=crop&w=800&q=80" alt="Jalan Amblas di Gedangan">
+            </div>
+            <div class="report-content">
+              <div class="report-header-line">
+                <span class="badge badge-review">Sedang Ditinjau</span>
+                <span class="report-date">19 Nov 2026</span>
+              </div>
+              <h3 class="report-title">Jl. Raya Gedangan (Kec. Gedangan)</h3>
+              <p class="report-type">Jenis: Jalan Amblas</p>
+              <p class="report-desc">Aspal amblas dan bergelombang parah akibat sering dilalui truk muatan berat dekat rel.</p>
+              <div class="report-footer-line">
+                <span class="report-reporter">Pelapor: Budi Santoso</span>
+                <button type="button" class="btn-detail">Lihat Detail</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sample Report 3 -->
+          <div class="report-card" data-category="Aspal Retak"
+               data-title="Aspal Retak di Candi"
+               data-location="Jl. Raya Gelam, Kec. Candi"
+               data-landmark="200 meter selatan SPBU Candi"
+               data-reporter="Siti Nurhaliza"
+               data-status="Menunggu"
+               data-date="21 November 2026"
+               data-img="https://images.unsplash.com/photo-1578328819058-b69f3a3b0f6b?auto=format&fit=crop&w=800&q=80"
+               data-desc="Retakan memanjang di badan jalan sepanjang 15 meter, aspal mulai terbelah dan retak buaya.">
+            <div class="report-img-frame">
+              <img src="https://images.unsplash.com/photo-1578328819058-b69f3a3b0f6b?auto=format&fit=crop&w=800&q=80" alt="Aspal Retak di Candi">
+            </div>
+            <div class="report-content">
+              <div class="report-header-line">
+                <span class="badge badge-pending">Menunggu</span>
+                <span class="report-date">21 Nov 2026</span>
+              </div>
+              <h3 class="report-title">Jl. Raya Gelam (Kec. Candi)</h3>
+              <p class="report-type">Jenis: Aspal Retak</p>
+              <p class="report-desc">Retakan memanjang di badan jalan sepanjang 15 meter, aspal mulai terbelah retak buaya.</p>
+              <div class="report-footer-line">
+                <span class="report-reporter">Pelapor: Siti Nurhaliza</span>
+                <button type="button" class="btn-detail">Lihat Detail</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MODAL DETAIL LAPORAN ==================== -->
+  <div class="modal-backdrop" id="modal-detail" role="dialog" aria-hidden="true">
+    <div class="modal-box">
+      <div class="modal-top">
+        <h3 class="modal-heading" id="modal-title">Detail Laporan Kerusakan</h3>
+        <button type="button" class="modal-close-icon" id="btn-modal-close" aria-label="Tutup detail">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div class="modal-content">
+        <div class="modal-photo">
+          <img id="modal-img" src="" alt="Foto detail kerusakan jalan">
+        </div>
+        <div class="modal-details-list">
+          <p><strong>Lokasi:</strong> <span id="modal-loc">-</span></p>
+          <p><strong>Patokan:</strong> <span id="modal-landmark">-</span></p>
+          <p><strong>Status:</strong> <span id="modal-status">-</span></p>
+          <p><strong>Pelapor:</strong> <span id="modal-reporter">-</span></p>
+          <p><strong>Tanggal Lapor:</strong> <span id="modal-date">-</span></p>
+          <p><strong>Keterangan Kondisi:</strong></p>
+          <p class="modal-desc-box" id="modal-desc">-</p>
+        </div>
+      </div>
+      <div class="modal-bottom">
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-modal-dismiss">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFIKASI ==================== -->
+  <div class="toast-box" id="toast-message" role="alert">
+    <span id="toast-text">Laporan berhasil dikirim.</span>
+  </div>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer" id="kontak">
+    <div class="container footer-content">
+      <div class="footer-info">
+        <h4 class="footer-title">Lapor Jalan Sidoarjo</h4>
+        <p class="footer-text">
+          Website ini dibuat untuk memenuhi tugas akhir mata kuliah <strong>Workshop Desain Web</strong>.
+        </p>
+        <p class="student-info">
+          Mahasiswa: <strong>Muhammad Fadhil Maulana Safa</strong> (NRP: 3126500002)<br>
+          Kelas 1 D3 IT A - D3 Teknik Informatika<br>
+          Politeknik Elektronika Negeri Surabaya (PENS) - 2026<br>
+          Dosen Pengampu: Wiratmoko Yuwono, ST.MT.
+        </p>
+      </div>
+
+      <div class="footer-links-box">
+        <h4 class="footer-heading">Navigasi Halaman</h4>
+        <ul class="footer-links">
+          <li><a href="#beranda">Beranda</a></li>
+          <li><a href="#tentang">Tentang</a></li>
+          <li><a href="#katalog">Jenis Kerusakan</a></li>
+          <li><a href="#formulir-lapor">Formulir Pelaporan</a></li>
+          <li><a href="#laporan-warga">Laporan Warga</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-contact-box">
+        <h4 class="footer-heading">Kontak Terkait</h4>
+        <p class="contact-line">Dinas PU Bina Marga & SDA Kab. Sidoarjo</p>
+        <p class="contact-line">Jl. Sultan Agung No. 19, Sidoarjo</p>
+        <p class="contact-line">Call Center Darurat: 112</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom-bar">
+      <div class="container">
+        <p>&copy; 2026 Muhammad Fadhil Maulana Safa (NRP: 3126500002) - PENS.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT: JQUERY & LUCIDE SVG (Pihak Ketiga) -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!-- ==================== REPORTS FEED SECTION ==================== -->
+<section class="section reports-section" id="laporan-warga">
+  <div class="container">
+    
+    <div class="section-header">
+      <span class="section-label">Data Publik</span>
+      <h2 class="section-title">Laporan Kerusakan Jalan Masuk</h2>
+      <p class="section-subtitle">
+        Daftar laporan kondisi jalan yang telah dimasukkan oleh masyarakat di Sidoarjo.
+      </p>
+    </div>
+
+    <!-- Filter Sederhana -->
+    <div class="filter-wrapper">
+      <span class="filter-title">Filter:</span>
+      <div class="filter-group">
+        <button type="button" class="btn-filter active" data-category="all">Semua</button>
+        <button type="button" class="btn-filter" data-category="Jalan Berlubang">Jalan Berlubang</button>
+        <button type="button" class="btn-filter" data-category="Aspal Retak">Aspal Retak</button>
+        <button type="button" class="btn-filter" data-category="Jalan Amblas">Jalan Amblas</button>
+        <button type="button" class="btn-filter" data-category="Aspal Mengelupas">Aspal Mengelupas</button>
+      </div>
+    </div>
+
+    <!-- Grid Kartu Laporan Sederhana -->
+    <div class="reports-container" id="reports-list">
+      
+      <!-- Sample Report 1 -->
+      <div class="report-card" data-category="Jalan Berlubang" 
+           data-title="Jalan Berlubang di Waru"
+           data-location="Jl. Raya Waru No. 12, Kec. Waru"
+           data-landmark="Depan Halte Bus Primagama"
+           data-reporter="Fadhil Maulana"
+           data-status="Dalam Penanganan"
+           data-date="20 November 2026"
+           data-img="https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?auto=format&fit=crop&w=800&q=80"
+           data-desc="Lubang jalan sedalam 10 cm dengan diameter sekitar 50 cm di lajur kiri. Sering tergenang air saat hujan deras dan membahayakan motor.">
+        <div class="report-img-frame">
+          <img src="https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?auto=format&fit=crop&w=800&q=80" alt="Jalan Berlubang di Waru">
+        </div>
+        <div class="report-content">
+          <div class="report-header-line">
+            <span class="badge badge-process">Dalam Penanganan</span>
+            <span class="report-date">20 Nov 2026</span>
+          </div>
+          <h3 class="report-title">Jl. Raya Waru (Kec. Waru)</h3>
+          <p class="report-type">Jenis: Jalan Berlubang</p>
+          <p class="report-desc">Lubang jalan sedalam 10 cm dengan diameter sekitar 50 cm di lajur kiri dekat halte bus.</p>
+          <div class="report-footer-line">
+            <span class="report-reporter">Pelapor: Fadhil Maulana</span>
+            <button type="button" class="btn-detail">Lihat Detail</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sample Report 2 -->
+      <div class="report-card" data-category="Jalan Amblas"
+           data-title="Jalan Amblas di Gedangan"
+           data-location="Jl. Raya Gedangan, Kec. Gedangan"
+           data-landmark="Dekat Perlintasan Kereta Api"
+           data-reporter="Budi Santoso"
+           data-status="Sedang Ditinjau"
+           data-date="19 November 2026"
+           data-img="https://images.unsplash.com/photo-1508873696983-2df5293cb32f?auto=format&fit=crop&w=800&q=80"
+           data-desc="Aspal amblas dan bergelombang parah akibat sering dilalui truk muatan berat. Banyak motor oleng saat lewat.">
+        <div class="report-img-frame">
+          <img src="https://images.unsplash.com/photo-1508873696983-2df5293cb32f?auto=format&fit=crop&w=800&q=80" alt="Jalan Amblas di Gedangan">
+        </div>
+        <div class="report-content">
+          <div class="report-header-line">
+            <span class="badge badge-review">Sedang Ditinjau</span>
+            <span class="report-date">19 Nov 2026</span>
+          </div>
+          <h3 class="report-title">Jl. Raya Gedangan (Kec. Gedangan)</h3>
+          <p class="report-type">Jenis: Jalan Amblas</p>
+          <p class="report-desc">Aspal amblas dan bergelombang parah akibat sering dilalui truk muatan berat dekat rel.</p>
+          <div class="report-footer-line">
+            <span class="report-reporter">Pelapor: Budi Santoso</span>
+            <button type="button" class="btn-detail">Lihat Detail</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sample Report 3 -->
+      <div class="report-card" data-category="Aspal Retak"
+           data-title="Aspal Retak di Candi"
+           data-location="Jl. Raya Gelam, Kec. Candi"
+           data-landmark="200 meter selatan SPBU Candi"
+           data-reporter="Siti Nurhaliza"
+           data-status="Menunggu"
+           data-date="21 November 2026"
+           data-img="https://images.unsplash.com/photo-1578328819058-b69f3a3b0f6b?auto=format&fit=crop&w=800&q=80"
+           data-desc="Retakan memanjang di badan jalan sepanjang 15 meter, aspal mulai terbelah dan retak buaya.">
+        <div class="report-img-frame">
+          <img src="https://images.unsplash.com/photo-1578328819058-b69f3a3b0f6b?auto=format&fit=crop&w=800&q=80" alt="Aspal Retak di Candi">
+        </div>
+        <div class="report-content">
+          <div class="report-header-line">
+            <span class="badge badge-pending">Menunggu</span>
+            <span class="report-date">21 Nov 2026</span>
+          </div>
+          <h3 class="report-title">Jl. Raya Gelam (Kec. Candi)</h3>
+          <p class="report-type">Jenis: Aspal Retak</p>
+          <p class="report-desc">Retakan memanjang di badan jalan sepanjang 15 meter, aspal mulai terbelah retak buaya.</p>
+          <div class="report-footer-line">
+            <span class="report-reporter">Pelapor: Siti Nurhaliza</span>
+            <button type="button" class="btn-detail">Lihat Detail</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>

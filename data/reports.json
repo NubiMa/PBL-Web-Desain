@@ -1,0 +1,66 @@
+[
+  {
+    "id": "SRW-2026-001",
+    "reporterName": "Fadhil Maulana",
+    "location": {
+      "street": "Jl. Raya Waru No. 12",
+      "subdistrict": "Waru",
+      "landmark": "Depan Halte Bus Primagama arah Surabaya"
+    },
+    "damageTypeId": "pothole",
+    "damageTypeName": "Jalan Berlubang (Pothole)",
+    "description": "Lubang berdiameter 60 cm dengan kedalaman sekitar 10 cm di lajur sebelah kiri. Sering tergenang air saat hujan lebat.",
+    "severity": "Tinggi",
+    "photoUrl": "https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?auto=format&fit=crop&w=800&q=80",
+    "status": "Sedang Ditinjau",
+    "createdAt": "2026-11-19T09:15:00Z"
+  },
+  {
+    "id": "SRW-2026-002",
+    "reporterName": "Budi Santoso",
+    "location": {
+      "street": "Jl. Raya Gedangan",
+      "subdistrict": "Gedangan",
+      "landmark": "Dekat Perlintasan Kereta Api Gedangan"
+    },
+    "damageTypeId": "subsidence",
+    "damageTypeName": "Jalan Amblas & Bergelombang (Rutting)",
+    "description": "Aspal bergelombang parah akibat sering dilalui truk tronton kontainer. Pengendara motor sering oleng saat melintas.",
+    "severity": "Tinggi",
+    "photoUrl": "https://images.unsplash.com/photo-1508873696983-2df5293cb32f?auto=format&fit=crop&w=800&q=80",
+    "status": "Dalam Penanganan",
+    "createdAt": "2026-11-20T11:40:00Z"
+  },
+  {
+    "id": "SRW-2026-003",
+    "reporterName": "Siti Nurhaliza",
+    "location": {
+      "street": "Jl. Raya Gelam",
+      "subdistrict": "Candi",
+      "landmark": "Sekitar 200 meter selatan SPBU Candi"
+    },
+    "damageTypeId": "alligator-crack",
+    "damageTypeName": "Aspal Retak Buaya (Alligator Cracking)",
+    "description": "Retakan permukaan aspal memanjang sepanjang 15 meter di badan jalan utama. Struktur jalan mulai merekah.",
+    "severity": "Sedang",
+    "photoUrl": "https://images.unsplash.com/photo-1578328819058-b69f3a3b0f6b?auto=format&fit=crop&w=800&q=80",
+    "status": "Menunggu Verifikasi",
+    "createdAt": "2026-11-21T07:20:00Z"
+  },
+  {
+    "id": "SRW-2026-004",
+    "reporterName": "Rahmat Hidayat",
+    "location": {
+      "street": "Jl. Raya Arteri Porong",
+      "subdistrict": "Porong",
+      "landmark": "Dekat Exit Tol Porong Lama"
+    },
+    "damageTypeId": "peeling-asphalt",
+    "damageTypeName": "Aspal Mengelupas & Tergerus (Ravelling)",
+    "description": "Permukaan aspal tergerus menyebabkan banyak kerikil tajam berhamburan di bahu jalan.",
+    "severity": "Rendah",
+    "photoUrl": "https://images.unsplash.com/photo-1541888946425-d0fbb186c5f7?auto=format&fit=crop&w=800&q=80",
+    "status": "Selesai",
+    "createdAt": "2026-11-18T14:10:00Z"
+  }
+]

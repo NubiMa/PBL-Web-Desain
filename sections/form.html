@@ -1,0 +1,122 @@
+<!-- ==================== REPORT FORM SECTION ==================== -->
+<section class="section form-section" id="formulir-lapor">
+  <div class="container">
+    
+    <div class="form-layout">
+      
+      <div class="form-intro">
+        <span class="section-label">Formulir Pengaduan</span>
+        <h2 class="section-title">Formulir Pelaporan Kerusakan Jalan</h2>
+        <p class="form-desc">
+          Silakan isi formulir di bawah ini dengan data yang sebenarnya. Laporan yang Anda kirimkan akan langsung tercatat dan dapat dilihat pada bagian laporan warga.
+        </p>
+
+        <div class="form-help-box">
+          <h4 class="help-title">Panduan Pengisian:</h4>
+          <ul class="help-list">
+            <li>Tulis nama jalan dengan jelas beserta patokan terdekat.</li>
+            <li>Pilih nama kecamatan di wilayah Kabupaten Sidoarjo.</li>
+            <li>Lampirkan foto kondisi jalan yang rusak agar mudah diverifikasi.</li>
+            <li>Tuliskan keterangan mengenai posisi kerusakan (lajur kiri atau kanan).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="form-box">
+        <form id="report-form" novalidate>
+          
+          <!-- Nama Pelapor -->
+          <div class="form-group">
+            <label for="reporter-name" class="form-label">Nama Pelapor <span class="req">*</span></label>
+            <input type="text" id="reporter-name" name="reporterName" class="form-input" placeholder="Masukkan nama Anda..." required>
+            <span class="err-text" id="err-name">Nama pelapor wajib diisi.</span>
+          </div>
+
+          <!-- Kecamatan -->
+          <div class="form-group">
+            <label for="subdistrict" class="form-label">Kecamatan di Sidoarjo <span class="req">*</span></label>
+            <select id="subdistrict" name="subdistrict" class="form-input" required>
+              <option value="" disabled selected>-- Pilih Kecamatan --</option>
+              <option value="Balongbendo">Balongbendo</option>
+              <option value="Buduran">Buduran</option>
+              <option value="Candi">Candi</option>
+              <option value="Gedangan">Gedangan</option>
+              <option value="Jabon">Jabon</option>
+              <option value="Krembung">Krembung</option>
+              <option value="Krian">Krian</option>
+              <option value="Prambon">Prambon</option>
+              <option value="Porong">Porong</option>
+              <option value="Sedati">Sedati</option>
+              <option value="Sidoarjo Kota">Sidoarjo Kota</option>
+              <option value="Sukodono">Sukodono</option>
+              <option value="Taman">Taman</option>
+              <option value="Tanggulangin">Tanggulangin</option>
+              <option value="Tarik">Tarik</option>
+              <option value="Tulangan">Tulangan</option>
+              <option value="Waru">Waru</option>
+              <option value="Wonoayu">Wonoayu</option>
+            </select>
+            <span class="err-text" id="err-subdistrict">Pilih salah satu kecamatan.</span>
+          </div>
+
+          <!-- Nama Jalan & Patokan -->
+          <div class="form-group">
+            <label for="street-location" class="form-label">Nama Jalan & Patokan Lokasi <span class="req">*</span></label>
+            <input type="text" id="street-location" name="streetLocation" class="form-input" placeholder="Contoh: Jl. Raya Waru, dekat Halte Bus" required>
+            <span class="err-text" id="err-street">Nama jalan dan patokan wajib diisi.</span>
+          </div>
+
+          <!-- Jenis Kerusakan -->
+          <div class="form-group">
+            <label for="damage-type" class="form-label">Jenis Kerusakan <span class="req">*</span></label>
+            <select id="damage-type" name="damageType" class="form-input" required>
+              <option value="" disabled selected>-- Pilih Jenis Kerusakan --</option>
+              <option value="Jalan Berlubang">Jalan Berlubang (Pothole)</option>
+              <option value="Aspal Retak">Aspal Retak (Alligator Cracking)</option>
+              <option value="Jalan Amblas">Jalan Amblas & Bergelombang</option>
+              <option value="Aspal Mengelupas">Aspal Mengelupas</option>
+            </select>
+            <span class="err-text" id="err-type">Pilih jenis kerusakan.</span>
+          </div>
+
+          <!-- Deskripsi Kondisi Jalan -->
+          <div class="form-group">
+            <label for="description" class="form-label">Deskripsi Kondisi Jalan <span class="req">*</span></label>
+            <textarea id="description" name="description" rows="4" class="form-input" placeholder="Jelaskan ukuran lubang atau panjang retakan, serta risikonya bagi pengendara..." required></textarea>
+            <span class="err-text" id="err-desc">Deskripsi kondisi jalan minimal 10 karakter.</span>
+          </div>
+
+          <!-- Upload Foto -->
+          <div class="form-group">
+            <label class="form-label">Foto Bukti Kerusakan <span class="req">*</span></label>
+            <div class="file-upload-box" id="file-dropzone">
+              <input type="file" id="photo-file" accept="image/*" class="file-input-field">
+              <div class="upload-placeholder" id="upload-hint">
+                <i data-lucide="camera" class="icon-md"></i>
+                <span>Klik atau seret foto ke sini</span>
+                <small>Format JPG/PNG (Maks 2MB)</small>
+              </div>
+              <!-- Preview Box -->
+              <div class="upload-preview" id="upload-preview" style="display: none;">
+                <img id="preview-image" src="" alt="Pratinjau Foto">
+                <button type="button" class="btn btn-secondary btn-xs" id="btn-cancel-photo">Ganti Foto</button>
+              </div>
+            </div>
+            <span class="err-text" id="err-photo">Wajib mengunggah minimal satu foto.</span>
+          </div>
+
+          <!-- Tombol Kirim -->
+          <div class="form-action">
+            <button type="submit" class="btn btn-primary btn-block" id="btn-submit">
+              <span>Kirim Laporan</span>
+              <i data-lucide="send" class="icon-inline"></i>
+            </button>
+          </div>
+
+        </form>
+      </div>
+
+    </div>
+
+  </div>
+</section>

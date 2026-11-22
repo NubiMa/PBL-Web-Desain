@@ -1,0 +1,16 @@
+[
+  {
+    "id": "USR-001",
+    "name": "Muhammad Fadhil Maulana Safa",
+    "role": "Mahasiswa Pengembang",
+    "institution": "PENS - Teknik Informatika",
+    "email": "fadhil@student.pens.ac.id"
+  },
+  {
+    "id": "USR-002",
+    "name": "Petugas Bina Marga Sidoarjo",
+    "role": "Verifikator Teknis",
+    "institution": "Dinas PU Bina Marga Sidoarjo",
+    "email": "binamarga@sidoarjokab.go.id"
+  }
+]
