@@ -22,12 +22,19 @@ $(document).ready(function() {
   /* ===================================================
      1. NAVIGASI MOBILE (HAMBURGER TOGGLE)
      =================================================== */
-  $('#mobile-toggle').on('click', function() {
+  $('#mobile-toggle').on('click', function(e) {
+    e.stopPropagation();
     $('#nav-menu').toggleClass('open');
   });
 
   $('.nav-link, .nav-action a').on('click', function() {
     $('#nav-menu').removeClass('open');
+  });
+
+  $(document).on('click', function(e) {
+    if (!$(e.target).closest('#header').length) {
+      $('#nav-menu').removeClass('open');
+    }
   });
 
   /* ===================================================
@@ -225,7 +232,7 @@ $(document).ready(function() {
     }
 
     // Validasi Foto
-    const photoUrl = uploadedPhotoBase64 || "https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?auto=format&fit=crop&w=800&q=80";
+    const photoUrl = uploadedPhotoBase64 || "https://imgs.search.brave.com/UrGYR2kfAVUnV1DxRdBIkj_UjME_dqhRKZheoe7CJSY/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9hd3Np/bWFnZXMuZGV0aWsu/bmV0LmlkL2NvbW11/bml0eS9tZWRpYS92/aXN1YWwvMjAyNS8x/Mi8wMy9qYWxhbi1y/YXlhLW1hc2FuZ2Fu/LXdldGFuLXNpZG9h/cmpvLXJ1c2FrLXBh/cmFoLTE3NjQ3NDU1/NDE1NDZfMTY5Lmpw/ZWc_dz03MDAmcT05/MA";
     if (!uploadedPhotoBase64) {
       $('#err-photo').show();
       isValid = false;

@@ -7,7 +7,7 @@
     "description": "Cekungan atau rongga pada lapisan permukaan aspal dengan kedalaman variatif, umumnya dipicu oleh rembesan air hujan dan tekanan beban kendaraan berat.",
     "hazardNotice": "Berisiko tinggi menyebabkan kecelakaan fatal bagi pengendara roda dua, terutama saat lubang tergenang air hujan.",
     "icon": "alert-octagon",
-    "imageUrl": "https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?auto=format&fit=crop&w=800&q=80"
+    "imageUrl": "https://imgs.search.brave.com/yH4pn4awdmB09Jmm66ztbTKHArqayjjpbK-JgirH4G0/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS5pc3RvY2twaG90/by5jb20vaWQvMTI4/ODEzODk2OC9waG90/by9kYW5nZXJvdXMt/cG90aG9sZS1vbi10/aGUtcm9hZC5qcGc_/cz02MTJ4NjEyJnc9/MCZrPTIwJmM9THRq/TnRJUlpGY0ptcGtO/TmQwRWp2NUpNaUdB/UklkRzNvVkdCblFr/WXROOD0"
   },
   {
     "id": "alligator-crack",
@@ -17,7 +17,7 @@
     "description": "Serangkaian retakan saling terhubung membentuk pola heksagonal menyerupai kulit buaya, menandakan kegagalan struktural pada fondasi jalan.",
     "hazardNotice": "Dapat berkembang menjadi lubang besar jika tidak segera dilapisi ulang (overlay) oleh instansi terkait.",
     "icon": "git-commit",
-    "imageUrl": "https://images.unsplash.com/photo-1578328819058-b69f3a3b0f6b?auto=format&fit=crop&w=800&q=80"
+    "imageUrl": "https://imgs.search.brave.com/ViT5MWNXHUpOe2-ltYAQD_M3ZqyK6hv1_tQgjNAzwzo/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly96YXZ6/YXNlYWwuY29tL3dw/LWNvbnRlbnQvdXBs/b2Fkcy8yMDI0LzEy/L2NyYWNrZWQtYXNw/aGFsdC10ZXh0dXJl/LWJhY2tncm91bmQt/MTA4MHg2NzUuanBn"
   },
   {
     "id": "subsidence",
@@ -27,7 +27,7 @@
     "description": "Deformasi permukaan jalan berupa penurunan kontur melintang atau bekas lintasan roda kendaraan berat yang memicu ketidakrataan jalan.",
     "hazardNotice": "Menyebabkan kendaraan oleng pada kecepatan sedang hingga tinggi, membahayakan kestabilan pengendara motor.",
     "icon": "trending-down",
-    "imageUrl": "https://images.unsplash.com/photo-1508873696983-2df5293cb32f?auto=format&fit=crop&w=800&q=80"
+    "imageUrl": "https://imgs.search.brave.com/ChTh6p3JQAYNQnHWgvufCtQe1wtbpVPdl9124j5lvyE/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9jZG4u/bmdvcGliYXJlbmcu/aWQvdXBsb2Fkcy8y/MDI1LzIwMjUtMDMt/MjMvYnVwYXRpLXNp/ZG9hcmpvLXNpZGFr/LWplbWJhdGFuLWFt/Ymxlcy1kaS1kZXNh/LWJhbmphcnNhcmkt/LXRodW1ibmFpbC03/NjI"
   },
   {
     "id": "peeling-asphalt",
@@ -37,6 +37,6 @@
     "description": "Pelepasan butiran agregat batu dan aspal akibat hilangnya daya ikat material pengikat karena genangan air atau penuaan aspal.",
     "hazardNotice": "Menghasilkan kerikil lepas yang licin dan berisiko terlempar mengenai pengendara lain di belakang.",
     "icon": "layers",
-    "imageUrl": "https://images.unsplash.com/photo-1541888946425-d0fbb186c5f7?auto=format&fit=crop&w=800&q=80"
+    "imageUrl": "https://imgs.search.brave.com/FQXt0lQUgRBiW-XbsFiiSX01QEt9aA233x1po8pdosw/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9zbmVh/a2Vyc2hvb3Qtc3Rh/dGljLnNncDEuY2Ru/LmRpZ2l0YWxvY2Vh/bnNwYWNlcy5jb20v/aHMtc2VydmljZXMv/YmM2OThjMTJlMjAw/NjU0YWUyNzRkYjQw/MWFkOWJiNjYud2Vi/cA"
   }
 ]

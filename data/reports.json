@@ -11,7 +11,7 @@
     "damageTypeName": "Jalan Berlubang (Pothole)",
     "description": "Lubang berdiameter 60 cm dengan kedalaman sekitar 10 cm di lajur sebelah kiri. Sering tergenang air saat hujan lebat.",
     "severity": "Tinggi",
-    "photoUrl": "https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?auto=format&fit=crop&w=800&q=80",
+    "photoUrl": "https://imgs.search.brave.com/UrGYR2kfAVUnV1DxRdBIkj_UjME_dqhRKZheoe7CJSY/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9hd3Np/bWFnZXMuZGV0aWsu/bmV0LmlkL2NvbW11/bml0eS9tZWRpYS92/aXN1YWwvMjAyNS8x/Mi8wMy9qYWxhbi1y/YXlhLW1hc2FuZ2Fu/LXdldGFuLXNpZG9h/cmpvLXJ1c2FrLXBh/cmFoLTE3NjQ3NDU1/NDE1NDZfMTY5Lmpw/ZWc_dz03MDAmcT05/MA",
     "status": "Sedang Ditinjau",
     "createdAt": "2026-11-19T09:15:00Z"
   },
@@ -27,7 +27,7 @@
     "damageTypeName": "Jalan Amblas & Bergelombang (Rutting)",
     "description": "Aspal bergelombang parah akibat sering dilalui truk tronton kontainer. Pengendara motor sering oleng saat melintas.",
     "severity": "Tinggi",
-    "photoUrl": "https://images.unsplash.com/photo-1508873696983-2df5293cb32f?auto=format&fit=crop&w=800&q=80",
+    "photoUrl": "https://imgs.search.brave.com/z1JNdVToj4QBE6ILIH_2dJPtnhesTx9nNOv98XzGSiA/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9hd3Np/bWFnZXMuZGV0aWsu/bmV0LmlkL2NvbW11/bml0eS9tZWRpYS92/aXN1YWwvMjAyMS8w/Mi8yMy9qYWxhbi1i/ZXJsdWJhbmctZGkt/c2lkb2Fyam9fNDMu/anBlZz93PTcwMCZx/PTkw",
     "status": "Dalam Penanganan",
     "createdAt": "2026-11-20T11:40:00Z"
   },
@@ -43,7 +43,7 @@
     "damageTypeName": "Aspal Retak Buaya (Alligator Cracking)",
     "description": "Retakan permukaan aspal memanjang sepanjang 15 meter di badan jalan utama. Struktur jalan mulai merekah.",
     "severity": "Sedang",
-    "photoUrl": "https://images.unsplash.com/photo-1578328819058-b69f3a3b0f6b?auto=format&fit=crop&w=800&q=80",
+    "photoUrl": "https://imgs.search.brave.com/fBpio4M03BQrRWlAPLJ1d7pO7oB758n-k0Vg9OyjGK0/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9hd3Np/bWFnZXMuZGV0aWsu/bmV0LmlkL2NvbW11/bml0eS9tZWRpYS92/aXN1YWwvMjAyMy8w/NS8wOS9qYWxhbi1y/dXNhay1rb2xvbmVs/LXN1Z2lvbm8tc2lk/b2Fyam8tMV8xNjku/anBlZz93PTYyMA",
     "status": "Menunggu Verifikasi",
     "createdAt": "2026-11-21T07:20:00Z"
   },
@@ -59,7 +59,7 @@
     "damageTypeName": "Aspal Mengelupas & Tergerus (Ravelling)",
     "description": "Permukaan aspal tergerus menyebabkan banyak kerikil tajam berhamburan di bahu jalan.",
     "severity": "Rendah",
-    "photoUrl": "https://images.unsplash.com/photo-1541888946425-d0fbb186c5f7?auto=format&fit=crop&w=800&q=80",
+    "photoUrl": "https://imgs.search.brave.com/2tUPNl73E3ppqpIJCddch3IA47lgEm2h6h9L0ilnJQA/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9rYWJh/cmphd2EuY29tL3dw/LWNvbnRlbnQvdXBs/b2Fkcy8yMDI1LzAz/L0phbGFuLUJlcmx1/YmFuZy1kaS1KZW1i/YXRhbi1BcnRlcmkt/UG9yb25nLVNpZG9h/cmpvLU1lbWJhaGF5/YWthbi1QZW5nZ3Vu/YS1KYWxhbi5qcGc",
     "status": "Selesai",
     "createdAt": "2026-11-18T14:10:00Z"
   }
