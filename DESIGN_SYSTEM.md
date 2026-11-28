@@ -1,69 +1,66 @@
-# DESIGN SYSTEM: LAPOR KERUSAKAN JALAN SIDOARJO
+# DESIGN SYSTEM: LAPOR KERUSAKAN JALAN SIDOARJO (REVISI v2)
 ## Sistem Desain & Panduan Antarmuka (Workshop Desain Web - PENS 2026)
 
 ---
 
 ## 1. Filosofi & Identitas Visual
 
-Sistem desain ini dirancang khusus untuk platform **Pelaporan dan Informasi Kerusakan Jalan di Wilayah Sidoarjo**, sebuah inisiatif *civic-tech* berbasis web yang mengedepankan kecepatan pelaporan, transparansi data infrastruktur publik, dan kejelasan informasi bagi masyarakat.
+Sistem desain ini dirancang khusus untuk platform **Pelaporan dan Informasi Kerusakan Jalan di Wilayah Sidoarjo**, sebuah inisiatif *civic-tech* berbasis web yang mengedepankan kecepatan pelaporan, transparansi data infrastruktur publik, dan kejelasan informasi visual bagi masyarakat.
 
-### 1.1 Arah Estetika: Editorial Brutalism & Civic Minimalism
-Mengacu pada ketentuan dokumen laporan praktikum dan prinsip dalam `.agents/skills/frontend-design` serta `.agents/skills/premium-frontend-ui`:
-- **Editorial Brutalism**: Menonjolkan struktur grid yang tegas, tipografi berukuran kontras, sudut elemen tajam tanpa lekukan (*zero border-radius*), serta garis pembatas (*hairline borders*) yang lugas.
-- **Civic Minimalism**: Menghilangkan seluruh dekorasi semu (*clutter*), gradien berlebihan, maupun ornamen AI-generik. Setiap elemen memiliki tujuan fungsional nyata untuk mempermudah warga dalam menyampaikan dan memantau kondisi jalan di wilayah Sidoarjo.
-- **Prinsip Anti-Template**: Menghindari perangkap visual umum (seperti kartu pastel bulat, *drop-shadow* buram tebal, dan *all-caps tracked labels* tanpa konteks). Struktur visual bertindak sebagai penopang hierarki informasi murni.
+### 1.1 Arah Estetika: Editorial Civic Brutalism & Full-Bleed Atmospherics
+Mengacu pada ketentuan dokumen laporan praktikum, referensi desain *full-bleed hero & photo-dominant cards*, serta prinsip dalam `.agents/skills/frontend-design` dan `.agents/skills/premium-frontend-ui`:
+- **Editorial Typography**: Menggunakan perpaduan ekspresif antara serif display klasik (*DM Serif Display*) pada headline utama dan sans-serif geometris (*Plus Jakarta Sans*) pada elemen antarmuka, menciptakan wibawa jurnalisme investigatif/civic.
+- **Full-Bleed Visual Anchor**: Hero fold memanfaatkan citra kondisi lapangan berdimensi penuh dengan lapisan *deep navy gradient overlay* yang memusatkan fokus mata ke pesan aksi.
+- **Photo-Dominant Grid**: Kartu informasi katalog dan laporan warga menonjolkan dokumentasi visual sebagai bukti fisik utama kerusakan jalan, dipadukan dengan label status geometris mengambang (*floating badges*).
+- **Strict Zero Border-Radius**: Seluruh elemen antarmuka (tombol, kontainer, kartu, input, modal) memiliki sudut 90 derajat siku tanpa lengkungan sedikit pun.
 
 ---
 
-## 2. Token Warna (Color Tokens)
+## 2. Token Warna (Navy Monochromatic Palette)
 
-Warna yang digunakan mengacu secara presisi pada palet monokromatik/grayscale yang telah dirumuskan pada Bab 3.4 dokumen PDF tugas akhir.
+Mengadaptasi palet monokromatik navy terintegrasi yang diekstrak langsung dari referensi visual swatch:
 
 ```css
 :root {
-  /* --- Core Palette (PDF Specifications) --- */
-  --bg-primary: #F8FAFA;       /* Primary Background: Dasar halaman, bersih & lapang */
-  --bg-secondary: #C5C6C8;     /* Secondary Background: Pembatas section / variasi netral */
-  --text-secondary: #818283;   /* Secondary Text: Subtitle, meta info, placeholder */
-  --elem-secondary: #4F5052;   /* Secondary Element: Border tegas, kartu pendukung, outline */
-  --text-primary: #282728;     /* Primary Text: Heading, label formulir, teks bacaan utama */
-  --bg-dark: #0D0E10;          /* Dark Background: Hero accent, footer, kontras tinggi */
+  /* --- Core Palette (Navy Monochromatic System) --- */
+  --bg-dark:        #06141B;   /* Deepest Navy: Header, footer, dark blocks, overlay base */
+  --text-primary:   #11212D;   /* Dark Navy: Heading utama, teks bacaan, teks tombol kontras */
+  --elem-secondary: #253745;   /* Dark Slate: Garis pembatas utama, aksen tombol, hover border */
+  --text-secondary: #4A5C6A;   /* Medium Slate: Subjudul, metadata waktu, label sekunder */
+  --bg-secondary:   #9BA8AB;   /* Light Slate: Garis pemisah halus, highlight teks hero, divider */
+  --bg-primary:     #CCD0CF;   /* Lightest Slate: Dasar section terang, latar feed kartu */
 
-  /* --- Derived Functional Tokens --- */
-  --surface-card: #FFFFFF;     /* Warna latar kartu data pada background terang */
-  --border-subtle: #E2E4E6;    /* Garis pembatas halus antarelemen */
-  --border-strong: #4F5052;    /* Garis pembatas fokus, aktif, dan outline tegas */
-  --border-dark: #282728;      /* Garis pembatas pada elemen kontras */
-  
-  /* --- Civic Status Accents (Functional Indicators) --- */
-  --status-pending: #818283;   /* Menunggu Verifikasi */
-  --status-review: #4F5052;    /* Sedang Ditinjau Dinas */
-  --status-active: #0D0E10;    /* Dalam Penanganan / Perbaikan */
-  --status-done: #282728;      /* Selesai Ditangani */
-  --state-error: #B91C1C;      /* Validasi Form Error (Khusus peringatan sistem) */
+  /* --- Surface & Functional Tokens --- */
+  --surface-white:  #FFFFFF;             /* Kartu konten, kontainer formulir, modal box */
+  --surface-hero:   rgba(6, 20, 27, 0.70); /* Lapisan peredam kontras foto hero */
+  --border-line:    var(--elem-secondary);
+  --border-subtle:  var(--bg-secondary);
+
+  /* --- State Accents --- */
+  --state-error:    #C0392B;   /* Peringatan validasi form (Accessible dark red) */
+  --state-success:  #1A6B3C;   /* Status terverifikasi/tuntas */
 }
 ```
 
-### Panduan Rasio Kontras (WCAG 2.1 AA/AAA)
-- `--text-primary` (`#282728`) di atas `--bg-primary` (`#F8FAFA`): Rasio kontras **12.4:1** (Lolos WCAG AAA).
-- `--bg-primary` (`#F8FAFA`) di atas `--bg-dark` (`#0D0E10`): Rasio kontras **17.8:1** (Lolos WCAG AAA).
-- `--text-secondary` (`#818283`) di atas `--bg-primary` (`#F8FAFA`): Digunakan untuk teks berukuran minimal 14px dengan tingkat keterbacaan yang teruji.
+### Rasio Kontras Aksesibilitas (WCAG 2.1 AA/AAA)
+- `--surface-white` (`#FFFFFF`) di atas `--bg-dark` (`#06141B`): Rasio kontras **17.8:1** (Lolos WCAG AAA).
+- `--text-primary` (`#11212D`) di atas `--bg-primary` (`#CCD0CF`): Rasio kontras **11.2:1** (Lolos WCAG AAA).
+- `--bg-secondary` (`#9BA8AB`) di atas `--bg-dark` (`#06141B`): Rasio kontras **7.6:1** (Lolos WCAG AAA).
 
 ---
 
 ## 3. Geometri & Garis (The Absolute 0px Rule)
 
-Sesuai ketentuan baku laporan praktikum (Bab 3.4 Poin 2), seluruh elemen visual memiliki **Border Radius = 0px**.
+Seluruh elemen visual memiliki **Border Radius = 0px** tanpa pengecualian.
 
 | Elemen UI | Border Radius | Border Style | Keterangan |
 | :--- | :--- | :--- | :--- |
-| **Tombol (`button`, `.btn`)** | `0px` | `1px solid var(--text-primary)` | Bentuk persegi presisi, tanpa rounded corners |
-| **Kartu (`.card`, `.damage-card`)** | `0px` | `1px solid var(--elem-secondary)` | Wadah informasi tegas dengan garis pemisah presisi |
-| **Gambar (`img`, `.media-box`)** | `0px` | `1px solid var(--elem-secondary)` | Frame foto dokumentasi jalan presisi |
-| **Input Form (`input`, `textarea`, `select`)** | `0px` | `1px solid var(--elem-secondary)` | Bidang isian datar, transparan / putih bersih |
-| **Kontainer / Section (`section`, `.container`)** | `0px` | `none` atau `1px solid var(--bg-secondary)` | Blok tata letak arsitektural |
-| **Badge / Tag (`.badge`)** | `0px` | `1px solid currentColor` | Label status geometris |
-| **Modal / Dialog (`.modal-box`)** | `0px` | `2px solid var(--bg-dark)` | Jendela pop-up berbingkai solid tegas |
+| **Tombol (`.btn`)** | `0px` | `1.5px solid var(--border-line)` | Persegi tegas dengan transisi inset shadow 4px |
+| **Kartu (`.damage-card`, `.report-card`)** | `0px` | `1.5px solid var(--border-line)` | Frame foto dominan dengan panel teks presisi |
+| **Hero Container** | `0px` | `none` | Full-bleed viewport edge-to-edge |
+| **Input Form (`input`, `textarea`, `select`)** | `0px` | `1.5px solid var(--border-line)` | Bidang isian datar putih bersih |
+| **Badge (`.badge`, `.damage-severity`)** | `0px` | `1.5px solid currentColor` | Label geometris mengambang di atas gambar |
+| **Modal (`.modal-box`)** | `0px` | `2px solid var(--bg-dark)` | Jendela pop-up berbingkai solid dengan bayangan tegas |
 
 ```css
 /* Global Geometry Enforcement */
@@ -76,139 +73,62 @@ Sesuai ketentuan baku laporan praktikum (Bab 3.4 Poin 2), seluruh elemen visual 
 
 ## 4. Tipografi (Typography Engine)
 
-Tipografi berfungsi sebagai pembawa karakter utama halaman. Mengadopsi prinsip fluid typography berbasis CSS `clamp()` untuk memastikan keterbacaan sempurna di berbagai resolusi layar (Desktop, Tablet, Mobile).
+Menggunakan pasangan dua font (*Font Pairing*) yang dipilih secara terukur:
+1. **Display Font**: `DM Serif Display` — dialokasikan khusus untuk kata kunci dramatis pada Hero Headline, judul ticker numerik, dan identitas footer.
+2. **Body & UI Font**: `Plus Jakarta Sans` — digunakan untuk navigasi, paragraf bacaan, label formulir, dan metadata laporan.
 
-### 4.1 Font Family Stack
-- **Primary Typeface**: `Plus Jakarta Sans`, `-apple-system`, `BlinkMacSystemFont`, `Segoe UI`, `Roboto`, sans-serif.
-- **Monospace Accent**: `JetBrains Mono`, `Consolas`, monospace (khusus nomor registrasi tiket laporan, koordinat lokasi, dan timestamp data).
-
-### 4.2 Skala Ukuran Font & Fluid Hierarchy
+### Skala Ukuran Font Fluid
 ```css
 :root {
-  --font-hero: clamp(2.5rem, 5vw + 1rem, 4.5rem);      /* 40px - 72px (H1 Hero) */
-  --font-h2: clamp(1.85rem, 3vw + 0.5rem, 2.75rem);    /* 29px - 44px (Section Title) */
-  --font-h3: clamp(1.25rem, 1.5vw + 0.5rem, 1.75rem);  /* 20px - 28px (Card / Subhead) */
-  --font-body: clamp(0.95rem, 0.2vw + 0.9rem, 1.05rem);/* 15px - 17px (Paragraph Text) */
-  --font-small: 0.85rem;                               /* 13.6px (Metadata / Caption) */
-  --font-tiny: 0.75rem;                                /* 12px (Form helper & Tags) */
+  --fs-hero:  clamp(3rem, 6.5vw + 0.5rem, 6rem);     /* 48px - 96px */
+  --fs-h2:    clamp(1.85rem, 3vw + 0.5rem, 2.75rem); /* 30px - 44px */
+  --fs-h3:    clamp(1.1rem, 1.5vw + 0.2rem, 1.45rem);/* 18px - 23px */
+  --fs-body:  clamp(0.95rem, 0.2vw + 0.9rem, 1.05rem);/* 15px - 17px */
+  --fs-sm:    0.875rem;                              /* 14px */
+  --fs-xs:    0.75rem;                               /* 12px */
 }
 ```
 
-### 4.3 Karakteristik & Pengaturan Teks
-- **Line Length**: Paragraf dan teks deskripsi dibatasi maksimal 75 karakter per baris (`max-width: 65ch`) untuk menjaga kenyamanan membaca.
-- **Line Height**:
-  - Heading: `1.15` - `1.2` (Padat, editorial, berkarakter tegas).
-  - Body Text: `1.6` (Lapang, mudah dipindai mata).
-- **Huruf Kapital**: Hindari kapitalisasi seluruh kata (*ALL CAPS*) kecuali untuk akronim resmi (*PENS*, *PU*, *ID Tiket*). Label formulir dan navigasi menggunakan *Sentence case* atau *Title Case* natural.
+---
+
+## 5. Tata Letak & Struktur Section
+
+### 5.1 Hero Full-Bleed
+- **Tinggi**: Minimum `90vh` pada desktop, `65vh` pada perangkat mobile.
+- **Lapisan Latar**: Citra fotografi jalan resolusi tinggi dengan filter kontras, dilapisi gradien `rgba(6,20,27,0.60)` hingga `rgba(6,20,27,0.92)`.
+- **Ticker Bar**: Panel data transparan gelap menempel pada batas bawah hero yang memuat 4 indikator metrik: *18 Kecamatan*, *Jumlah Laporan*, *Publik*, dan *Gratis*.
+
+### 5.2 Fitur 4-Kolom Horizontal (Bagaimana Ini Bekerja)
+- Strip arsitektural 4 kolom sejajar dengan bingkai garis `1.5px solid var(--border-line)`.
+- Tiap modul memuat ikon Lucide berbingkai gelap (`.feature-icon-wrap`) dan teks panduan ringkas.
+
+### 5.3 Katalog Kerusakan Jalan (Photo-Dominant Grid)
+- Format grid 2 kolom dengan jarak pemisah antarkartu `2px`.
+- Setiap kartu memiliki rasio foto `4:3` dengan penanda keparahan mengambang (*floating severity badge*) di pojok kanan atas foto.
+
+### 5.4 Formulir Pelaporan (Asymmetric Form Layout)
+- Sisi kiri: Panduan pengisian dan penegasan tata cara dokumentasi.
+- Sisi kanan: Formulir berstruktur rapi dengan dropzone unggah foto bergaris putus-putus (*dashed line*) dan pratinjau instan.
+
+### 5.5 Feed Laporan Warga
+- Grid 3 kolom (Desktop) atau 1 kolom (Mobile) yang menampilkan foto kerusakan faktual, status tindak lanjut, tanggal, dan nama pelapor.
+- Disertai bilah filter interaktif berbasis kategori kerusakan.
 
 ---
 
-## 5. Spacing & Grid System
+## 6. Motion & Accessibility
 
-Menggunakan sistem kelipatan ruang 8-point (8-pt Spatial Grid) untuk konsistensi jarak antar elemen:
-
+- **GPU Composited Only**: Hanya properti `transform` dan `opacity` yang dianimasikan guna menjamin kestabilan 60fps tanpa reflow layout.
+- **Smart Sticky Navigation**: Header otomatis bergeser menyembunyikan diri (`translateY(-100%)`) saat pengguna menggulir ke bawah, dan muncul kembali saat menggulir ke atas.
+- **Reduced Motion**:
 ```css
-:root {
-  --space-2xs: 4px;
-  --space-xs: 8px;
-  --space-sm: 16px;
-  --space-md: 24px;
-  --space-lg: 32px;
-  --space-xl: 48px;
-  --space-2xl: 64px;
-  --space-3xl: 96px;
-
-  --container-max: 1200px;
-  --container-gutter: clamp(16px, 4vw, 40px);
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .site-header { transition: none !important; }
 }
 ```
-
-### Konfigurasi Layout Grid
-- **Container Layout**:
-  ```css
-  .container {
-    width: 100%;
-    max-width: var(--container-max);
-    margin-left: auto;
-    margin-right: auto;
-    padding-left: var(--container-gutter);
-    padding-right: var(--container-gutter);
-  }
-  ```
-- **Section Spacing**: Setiap section memiliki padding vertikal lapang (`clamp(48px, 8vw, 96px) 0`), memberikan ruang bernafas (*negative space*) yang memisahkan konteks bahasan dengan jelas.
-
----
-
-## 6. Spesifikasi Komponen Inti
-
-### 6.1 Navigation Bar (`<header>`, `<nav>`)
-- **Struktur**: Menampilkan logo/identitas teks di sebelah kiri (`SidoarjoRoad.Watch`), tautan menu di tengah/kanan (`Beranda`, `Tentang`, `Katalog Kerusakan`, `Lapor Sekarang`), dan tombol aksi cepat.
-- **Karakter Visual**:
-  - Latar belakang: `--bg-primary` dengan garis batas bawah solid `1px solid var(--elem-secondary)`.
-  - Posisi: *Sticky header* (`position: sticky; top: 0; z-index: 100;`).
-  - Responsif: Berubah menjadi hamburger menu navigasi bersih pada layar mobile (<768px).
-
-### 6.2 Hero Section
-- **Struktur**: Tata letak dua kolom asimetris (Desktop) atau kolom tunggal bertumpuk (Mobile).
-- **Elemen**:
-  - *Eyebrow civic indicator*: Menampilkan cakupan wilayah `[Kabupaten Sidoarjo · Wilayah Tanggap Infrastruktur]`.
-  - *Main Headline*: Teks besar berdaya pikat tinggi (*"Laporkan Jalan Rusak, Wujudkan Akses Sidoarjo yang Lebih Aman"*).
-  - *Lead Text*: Deskripsi ringkas peranan partisipasi warga.
-  - *Action Bar*: Tombol primer (*"Buat Laporan Baru"*) dan tombol sekunder (*"Lihat Data Kerusakan"*).
-  - *Hero Media*: Komposisi visual foto kerusakan jalan dalam bingkai persegi `0px` dengan metadata lokasi real-time.
-
-### 6.3 Katalog Jenis Kerusakan Jalan (`.damage-card`)
-- **Struktur Kartu**:
-  - Bingkai: `border: 1px solid var(--elem-secondary); background: var(--surface-card);`.
-  - Gambar: Rasio aspek 16:9 atau 4:3, `border-bottom: 1px solid var(--elem-secondary)`.
-  - Konten: Label jenis kerusakan (`Jalan Berlubang`, `Aspal Retak Buaya`, `Amblas / Gelombang`), estimasi tingkat bahaya bagi pengendara, dan petunjuk identifikasi ringkas.
-- **Hover State**: Efek pergeseran subtil (`transform: translateY(-2px);`) disertai penebalan batas visual tanpa bayangan blur berlebihan.
-
-### 6.4 Formulir Pelaporan (`#report-form`)
-- **Field yang Disediakan**:
-  1. `Nama Pelapor`: Input teks untuk akuntabilitas pelaporan.
-  2. `Lokasi Kerusakan`: Input teks jalan, kecamatan di Sidoarjo (e.g., Waru, Candi, Gedangan, Buduran, Porong), dan patokan terdekat.
-  3. `Jenis Kerusakan`: Elemen `<select>` dengan opsi standar (Jalan Berlubang, Retak Struktural, Jalan Amblas, Genangan & Aspal Mengelupas).
-  4. `Deskripsi Kondisi`: `<textarea>` untuk detail keparahan dan dampak lalu lintas.
-  5. `Unggah Bukti Foto`: Drag-and-drop zone bergaris putus-putus solid 1px dengan preview instan gambar yang diunggah.
-- **Input State Styling**:
-  - *Default*: `border: 1px solid var(--elem-secondary); background: #FFF; padding: 12px 16px;`.
-  - *Focus*: `border: 2px solid var(--bg-dark); outline: none; background: #FFF;`.
-  - *Error*: `border: 2px solid var(--state-error);`. Menampilkan teks bantuan instruktif di bawah field.
-
-### 6.5 Tombol (`.btn`)
-- **Primary Button**: Latar `var(--bg-dark)` (`#0D0E10`), teks `var(--bg-primary)` (`#F8FAFA`), border `1px solid var(--bg-dark)`.
-- **Secondary Button**: Latar transparan, teks `var(--text-primary)` (`#282728`), border `1px solid var(--elem-secondary)`.
-- **Micro-Interaction**: Saat di-hover, tombol primer beralih warna secara kontras (inversi hitam-putih seketika dengan durasi transisi `150ms ease`).
-
----
-
-## 7. Motion & Micro-Interactions
-
-Mengikuti pedoman performa tinggi dalam `.agents/skills/premium-frontend-ui` dan efisiensi `.agents/skills/ponytail`:
-- **Composited Animations Only**: Transisi hanya menggerakkan `transform` dan `opacity`. Tidak menganimasikan `width`, `height`, `padding`, atau `margin` guna menjaga *frame rate* stabil di 60fps.
-- **Timing & Easing**: Durasi singkat (`150ms` - `250ms`) menggunakan kurva `cubic-bezier(0.16, 1, 0.3, 1)` untuk memberi rasa responsif dan taktil.
-- **Aksesibilitas (Reduced Motion)**:
-  ```css
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-      scroll-behavior: auto !important;
-    }
-  }
-  ```
-
----
-
-## 8. Panduan Bahasa & Copywriting
-
-Berdasarkan aturan penulisan pada `.agents/skills/frontend-design`:
-- **Berorientasi pada Tindakan (*Action-Driven*)**:
-  - Tombol aksi utama: *"Kirim Laporan Kerusakan"* (Bukan *"Submit"* atau *"Kirim"* saja).
-  - Tautan navigasi: *"Cari Lokasi Kerusakan"*, *"Lihat Riwayat Laporan"*.
-- **Pesan Galat Informatif (*Clear Guidance, No Apologies*)**:
-  - Jika foto belum diunggah: *"Sertakan minimal satu foto kondisi jalan sebagai bukti verifikasi."*
-  - Jika lokasi kosong: *"Tuliskan nama jalan dan kecamatan lokasi kerusakan jalan ditemukan."*
-- **Perspektif Warga Sidoarjo**: Menggunakan istilah yang akrab di lingkungan lokal (seperti nama kecamatan di Sidoarjo, jenis kendaraan motor/mobil, dan keselamatan bersama).
