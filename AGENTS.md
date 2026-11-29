@@ -63,21 +63,21 @@ Tiga skill utama terpasang di `.agents/skills/` dan harus diorkestrasi secara ha
 
 Berikut adalah daftar aturan keras yang **TIDAK BOLEH DILANGGAR** oleh agen mana pun:
 
-1. **Aturan 0px Border-Radius (Keras)**:
-   - Dilarang menyisipkan `border-radius` lebih besar dari `0px` pada tombol, kartu, input, gambar, maupun kontainer modal.
-   - Pengecualian satu-satunya: elemen penanda status radio atau checkbox bawaan browser jika tidak di-*custom*.
-2. **Kepatuhan Palet Warna PDF**:
-   - Seluruh warna CSS wajib merujuk pada token resmi yang telah ditentukan:
-     - `--bg-primary: #F8FAFA;`
-     - `--bg-secondary: #C5C6C8;`
-     - `--text-secondary: #818283;`
-     - `--elem-secondary: #4F5052;`
-     - `--text-primary: #282728;`
-     - `--bg-dark: #0D0E10;`
+1. **Kepatuhan Hierarki Token Geometri & Radius**:
+   - Seluruh elemen antarmuka wajib merujuk pada variabel token radius terpusat di `DESIGN_SYSTEM.md` (`--radius-xs`, `--radius-sm`, `--radius-md`, `--radius-lg`, `--radius-full`).
+   - Dilarang membubuhkan angka `px` sembarangan di luar sistem token desain.
+2. **Kepatuhan Palet Warna Desain**:
+   - Seluruh warna CSS wajib merujuk pada token resmi yang telah ditentukan di `DESIGN_SYSTEM.md`:
+     - `--bg-canvas`, `--bg-surface`, `--bg-muted`, `--bg-dark`
+     - `--text-main`, `--text-muted`, `--text-subtle`, `--text-on-dark`
+     - `--border-subtle`, `--border-focus`
+     - `--accent-warm`, `--state-error`, `--state-success`, `--state-review`
 3. **Kepatuhan Deployability (GitHub Pages)**:
    - Jalur impor aset harus selalu relatif (`./` atau `data/...`), tidak boleh absolut terhadap filesystem root (`/assets/...`) agar tidak merusak tautan saat di-host di subdomain GitHub Pages.
 4. **Pencegahan Kerentanan XSS**:
    - Data laporan yang dimasukkan pengguna (nama, lokasi, deskripsi) tidak boleh dirender ke DOM menggunakan `.html(userData)`. Gunakan `.text()` atau buat elemen DOM secara aman.
+5. **Zero Framework Inflation**:
+   - Dilarang menginstal Tailwind, Bootstrap, React, Vue, Vite, atau Node runtime. Pertahankan arsitektur murni HTML5 semantik, CSS3 murni, dan jQuery 3.7+.
 
 ---
 
@@ -95,9 +95,9 @@ Saat agen AI menyelesaikan tugas atau memberikan respon kepada pengguna, ikuti p
 ## 5. Checklist Verifikasi Mandiri Agen (Pre-Commit Checklist)
 
 Sebelum menandai suatu tugas modifikasi selesai, agen wajib mengecek daftar periksa berikut:
-- [ ] Apakah seluruh elemen baru mematuhi aturan `border-radius: 0px`?
-- [ ] Apakah warna yang dipakai berasal dari variabel token CSS resmi?
-- [ ] Apakah tampilan telah teruji rapi pada mode Mobile (360px), Tablet (768px), dan Desktop (1200px)?
-- [ ] Apakah fungsi jQuery menggunakan *event delegation* (`$(document).on(...)`) untuk elemen yang dapat bertambah secara dinamis?
+- [ ] Apakah seluruh elemen menggunakan variabel token radius dan warna resmi dari `DESIGN_SYSTEM.md`?
+- [ ] Apakah tampilan telah teruji rapi dan responsif pada mode Mobile (360px), Tablet (768px), dan Desktop (1200px)?
+- [ ] Apakah fungsi jQuery menggunakan *event delegation* (`$(document).on(...)`) untuk elemen dinamis?
 - [ ] Apakah data laporan tetap tersimpan di `localStorage` saat halaman di-*refresh*?
-- [ ] Apakah tidak ada dependensi eksternal berat yang ditambahkan secara sembunyi-sembunyi?
+- [ ] Apakah pencegahan XSS (`.text()` & escaping) tetap ditegakkan secara utuh?
+- [ ] Apakah tidak ada dependensi eksternal berat yang ditambahkan?

@@ -145,6 +145,36 @@ $(document).ready(function () {
   });
 
   /* =======================================================
+     6b. PENCARIAN CEPAT DI NAVBAR (QUICK SEARCH)
+     ======================================================= */
+  $('#quick-filter-input').on('input', function () {
+    const query = $(this).val().toLowerCase().trim();
+    $('.btn-filter').removeClass('active');
+    $('.btn-filter[data-category="all"]').addClass('active');
+
+    $('.report-card').each(function () {
+      const title = ($(this).data('title') || $(this).find('.report-title').text() || '').toLowerCase();
+      const loc = ($(this).data('location') || '').toLowerCase();
+      const desc = ($(this).data('desc') || $(this).find('.report-desc').text() || '').toLowerCase();
+      const reporter = ($(this).data('reporter') || '').toLowerCase();
+      const match = !query || title.includes(query) || loc.includes(query) || desc.includes(query) || reporter.includes(query);
+      $(this).toggle(match);
+    });
+  });
+
+  $('#quick-filter-input').on('keydown', function (e) {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      const target = $('#laporan-warga');
+      if (target.length) {
+        $('html, body').animate({
+          scrollTop: target.offset().top - 90
+        }, 350);
+      }
+    }
+  });
+
+  /* =======================================================
      7. MODAL DETAIL (event delegation — works for dynamic cards)
      ======================================================= */
   $(document).on('click', '.report-card, .btn-detail', function (e) {
