@@ -1,22 +1,32 @@
-<!-- ==================== HEADER & NAVBAR ==================== -->
+<!-- ==================== FLOATING PILL NAVBAR ==================== -->
 <header class="site-header" id="header">
-  <div class="container header-container">
+  <div class="header-container">
+
     <a href="#beranda" class="brand-logo">
-      <!-- <span class="brand-tag">SDA</span> -->
-      <div class="brand-text">
-        <span class="brand-title">Lapor Jalan Sidoarjo</span>
-        <!-- <span class="brand-sub">Sistem Informasi Kerusakan</span> -->
+      <div class="brand-mark" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+          <path d="M2 17l10 5 10-5"/>
+          <path d="M2 12l10 5 10-5"/>
+        </svg>
       </div>
+      <span class="brand-title">Lapor Jalan Sidoarjo</span>
     </a>
 
-    <!-- Menu Navigasi -->
-    <nav class="nav-menu" id="nav-menu">
+    <!-- Quick Search Pill in Nav -->
+    <div class="nav-search" id="nav-search-box">
+      <i data-lucide="search" class="icon-inline"></i>
+      <input type="text" id="quick-filter-input" placeholder="Cari jalan / kecamatan..." aria-label="Cari jalan atau kecamatan">
+    </div>
+
+    <!-- Desktop Nav Links -->
+    <nav class="nav-menu" id="nav-menu" aria-label="Navigasi utama">
       <ul class="nav-list">
-        <li><a href="#beranda" class="nav-link active">Beranda</a></li>
-        <li><a href="#tentang" class="nav-link">Tentang</a></li>
-        <li><a href="#katalog" class="nav-link">Katalog</a></li>
+        <li><a href="#beranda"       class="nav-link active">Beranda</a></li>
+        <li><a href="#tentang"       class="nav-link">Tentang</a></li>
+        <li><a href="#katalog"       class="nav-link">Jenis Kerusakan</a></li>
         <li><a href="#laporan-warga" class="nav-link">Laporan Warga</a></li>
-        <li><a href="#kontak" class="nav-link">Kontak</a></li>
+        <li><a href="#kontak"        class="nav-link">Kontak</a></li>
       </ul>
       <div class="nav-action">
         <a href="#formulir-lapor" class="btn btn-primary btn-sm">
@@ -26,8 +36,8 @@
       </div>
     </nav>
 
-    <!-- Tombol Hamburger (Tablet & Mobile < 992px) -->
-    <button type="button" class="mobile-toggle" id="mobile-toggle" aria-label="Buka menu navigasi">
+    <!-- Mobile hamburger -->
+    <button type="button" class="mobile-toggle" id="mobile-toggle" aria-label="Buka menu navigasi" aria-expanded="false">
       <i data-lucide="menu"></i>
     </button>
   </div>

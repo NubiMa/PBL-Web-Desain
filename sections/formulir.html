@@ -1,42 +1,43 @@
-<!-- ==================== REPORT FORM SECTION ==================== -->
+<!-- ===== FORMULIR PELAPORAN ===== -->
 <section class="section form-section" id="formulir-lapor">
   <div class="container">
-    
     <div class="form-layout">
-      
+
+      <!-- Left: Intro & guidance -->
       <div class="form-intro">
-        <span class="section-label">Formulir Pengaduan</span>
-        <h2 class="section-title">Formulir Pelaporan Kerusakan Jalan</h2>
+        <h2 class="form-intro-heading">Formulir Pelaporan Kerusakan Jalan</h2>
         <p class="form-desc">
-          Silakan isi formulir di bawah ini dengan data yang sebenarnya. Laporan yang Anda kirimkan akan langsung tercatat dan dapat dilihat pada bagian laporan warga.
+          Isi formulir dengan data sebenarnya. Laporan yang dikirim langsung tercatat dan dapat dilihat di bagian Laporan Warga.
         </p>
 
-        <div class="form-help-box">
-          <h4 class="help-title">Panduan Pengisian:</h4>
+        <div class="form-help-card">
+          <h4 class="help-title">Panduan pengisian:</h4>
           <ul class="help-list">
             <li>Tulis nama jalan dengan jelas beserta patokan terdekat.</li>
-            <li>Pilih nama kecamatan di wilayah Kabupaten Sidoarjo.</li>
-            <li>Lampirkan foto kondisi jalan yang rusak agar mudah diverifikasi.</li>
-            <li>Tuliskan keterangan mengenai posisi kerusakan (lajur kiri atau kanan).</li>
+            <li>Pilih kecamatan lokasi kerusakan di wilayah Sidoarjo.</li>
+            <li>Lampirkan foto kondisi jalan agar mudah diverifikasi.</li>
+            <li>Deskripsikan posisi kerusakan (lajur kiri, kanan, atau tengah jalan).</li>
           </ul>
         </div>
       </div>
 
+      <!-- Right: Form -->
       <div class="form-box">
         <form id="report-form" novalidate>
-          
+
           <!-- Nama Pelapor -->
           <div class="form-group">
             <label for="reporter-name" class="form-label">Nama Pelapor <span class="req">*</span></label>
-            <input type="text" id="reporter-name" name="reporterName" class="form-input" placeholder="Masukkan nama Anda..." required>
-            <span class="err-text" id="err-name">Nama pelapor wajib diisi.</span>
+            <input type="text" id="reporter-name" name="reporterName" class="form-input"
+                   placeholder="Contoh: Budi Santoso" required autocomplete="name">
+            <span class="err-text" id="err-name">Nama pelapor minimal 3 karakter.</span>
           </div>
 
           <!-- Kecamatan -->
           <div class="form-group">
             <label for="subdistrict" class="form-label">Kecamatan di Sidoarjo <span class="req">*</span></label>
             <select id="subdistrict" name="subdistrict" class="form-input" required>
-              <option value="" disabled selected>-- Pilih Kecamatan --</option>
+              <option value="" disabled selected>Pilih kecamatan lokasi kerusakan</option>
               <option value="Balongbendo">Balongbendo</option>
               <option value="Buduran">Buduran</option>
               <option value="Candi">Candi</option>
@@ -61,28 +62,30 @@
 
           <!-- Nama Jalan & Patokan -->
           <div class="form-group">
-            <label for="street-location" class="form-label">Nama Jalan & Patokan Lokasi <span class="req">*</span></label>
-            <input type="text" id="street-location" name="streetLocation" class="form-input" placeholder="Contoh: Jl. Raya Waru, dekat Halte Bus" required>
-            <span class="err-text" id="err-street">Nama jalan dan patokan wajib diisi.</span>
+            <label for="street-location" class="form-label">Nama Jalan &amp; Patokan Lokasi <span class="req">*</span></label>
+            <input type="text" id="street-location" name="streetLocation" class="form-input"
+                   placeholder="Contoh: Jl. Raya Waru, dekat SPBU Waru" required>
+            <span class="err-text" id="err-street">Tuliskan nama jalan dan patokan lokasi kerusakan.</span>
           </div>
 
           <!-- Jenis Kerusakan -->
           <div class="form-group">
             <label for="damage-type" class="form-label">Jenis Kerusakan <span class="req">*</span></label>
             <select id="damage-type" name="damageType" class="form-input" required>
-              <option value="" disabled selected>-- Pilih Jenis Kerusakan --</option>
+              <option value="" disabled selected>Pilih jenis kerusakan yang ditemukan</option>
               <option value="Jalan Berlubang">Jalan Berlubang (Pothole)</option>
               <option value="Aspal Retak">Aspal Retak (Alligator Cracking)</option>
-              <option value="Jalan Amblas">Jalan Amblas & Bergelombang</option>
-              <option value="Aspal Mengelupas">Aspal Mengelupas</option>
+              <option value="Jalan Amblas">Jalan Amblas &amp; Bergelombang</option>
+              <option value="Aspal Mengelupas">Aspal Mengelupas (Ravelling)</option>
             </select>
-            <span class="err-text" id="err-type">Pilih jenis kerusakan.</span>
+            <span class="err-text" id="err-type">Pilih jenis kerusakan yang sesuai.</span>
           </div>
 
-          <!-- Deskripsi Kondisi Jalan -->
+          <!-- Deskripsi -->
           <div class="form-group">
             <label for="description" class="form-label">Deskripsi Kondisi Jalan <span class="req">*</span></label>
-            <textarea id="description" name="description" rows="4" class="form-input" placeholder="Jelaskan ukuran lubang atau panjang retakan, serta risikonya bagi pengendara..." required></textarea>
+            <textarea id="description" name="description" rows="4" class="form-input"
+                      placeholder="Jelaskan ukuran lubang atau panjang retakan, posisi di lajur mana, dan dampaknya bagi pengendara..." required></textarea>
             <span class="err-text" id="err-desc">Deskripsi kondisi jalan minimal 10 karakter.</span>
           </div>
 
@@ -94,21 +97,20 @@
               <div class="upload-placeholder" id="upload-hint">
                 <i data-lucide="camera" class="icon-md"></i>
                 <span>Klik atau seret foto ke sini</span>
-                <small>Format JPG/PNG (Maks 2MB)</small>
+                <small>Format JPG / PNG &mdash; maks. 2 MB</small>
               </div>
-              <!-- Preview Box -->
               <div class="upload-preview" id="upload-preview" style="display: none;">
-                <img id="preview-image" src="" alt="Pratinjau Foto">
+                <img id="preview-image" src="" alt="Pratinjau foto">
                 <button type="button" class="btn btn-secondary btn-xs" id="btn-cancel-photo">Ganti Foto</button>
               </div>
             </div>
-            <span class="err-text" id="err-photo">Wajib mengunggah minimal satu foto.</span>
+            <span class="err-text" id="err-photo">Sertakan minimal satu foto kondisi jalan sebagai bukti verifikasi.</span>
           </div>
 
-          <!-- Tombol Kirim -->
+          <!-- Submit -->
           <div class="form-action">
             <button type="submit" class="btn btn-primary btn-block" id="btn-submit">
-              <span>Kirim Laporan</span>
+              <span>Kirim Laporan Kerusakan</span>
               <i data-lucide="send" class="icon-inline"></i>
             </button>
           </div>
@@ -117,6 +119,5 @@
       </div>
 
     </div>
-
   </div>
 </section>

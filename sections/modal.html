@@ -1,5 +1,5 @@
-<!-- ==================== MODAL DETAIL POP-UP ==================== -->
-<div class="modal-backdrop" id="modal-detail" role="dialog" aria-hidden="true">
+<!-- ==================== MODAL DETAIL LAPORAN ==================== -->
+<div class="modal-backdrop" id="modal-detail" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modal-title">
   <div class="modal-box">
     <div class="modal-top">
       <h3 class="modal-heading" id="modal-title">Detail Laporan Kerusakan</h3>
@@ -16,8 +16,8 @@
         <p><strong>Patokan:</strong> <span id="modal-landmark">-</span></p>
         <p><strong>Status:</strong> <span id="modal-status">-</span></p>
         <p><strong>Pelapor:</strong> <span id="modal-reporter">-</span></p>
-        <p><strong>Tanggal Lapor:</strong> <span id="modal-date">-</span></p>
-        <p><strong>Keterangan Kondisi:</strong></p>
+        <p><strong>Tanggal lapor:</strong> <span id="modal-date">-</span></p>
+        <p><strong>Keterangan kondisi:</strong></p>
         <p class="modal-desc-box" id="modal-desc">-</p>
       </div>
     </div>
@@ -25,4 +25,9 @@
       <button type="button" class="btn btn-secondary btn-sm" id="btn-modal-dismiss">Tutup</button>
     </div>
   </div>
+</div>
+
+<!-- ==================== TOAST ==================== -->
+<div class="toast-box" id="toast-message" role="alert" aria-live="polite">
+  <span id="toast-text">Laporan berhasil dikirim.</span>
 </div>

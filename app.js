@@ -4,16 +4,80 @@
  * Muhammad Fadhil Maulana Safa (NRP: 3126500002)
  *
  * Stack: jQuery 3.7.1 + Lucide Icons — zero external frameworks.
- * Berjalan langsung via double-klik index.html, tanpa server/localhost.
+ * Catatan: Jalankan via HTTP server (VS Code Live Server / python3 -m http.server / GitHub Pages)
+ * agar pemuatan berkas HTML per section (`./sections/*.html`) tidak terblokir CORS browser.
  */
 
 $(document).ready(function () {
   'use strict';
 
-  lucide.createIcons();
-
   const STORAGE_KEY = 'lapor_jalan_sidoarjo_reports_v2';
   let uploadedPhotoBase64 = null;
+  let $sections = $();
+  let $navLinks = $();
+
+  /* =======================================================
+     0. SECTION LOADER — muat berkas HTML per section berurutan
+     ======================================================= */
+  function loadSections() {
+    const $placeholders = $('[data-section]');
+    const requests = $placeholders.map(function () {
+      const $el = $(this);
+      const path = $el.attr('data-section');
+      return fetch(path)
+        .then(function (res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status + ' saat memuat ' + path);
+          return res.text();
+        })
+        .then(function (html) {
+          return { $el: $el, html: html };
+        });
+    }).get();
+
+    return Promise.all(requests).then(function (items) {
+      items.forEach(function (item) {
+        // replaceWith menjaga hierarki DOM asli (header, main > section, modal, footer)
+        item.$el.replaceWith(item.html);
+      });
+    });
+  }
+
+  function initApp() {
+    lucide.createIcons();
+
+    $sections = $('section[id]');
+    $navLinks = $('.nav-link');
+
+    loadSavedReports();
+    updateTickerCount();
+
+    if (window.location.hash) {
+      const $target = $(window.location.hash);
+      if ($target.length) {
+        $target[0].scrollIntoView();
+      }
+    }
+  }
+
+  function showLoadError() {
+    const $notice = $('<div class="container" style="padding: 120px 18px 64px;"></div>');
+    const $card = $('<div class="form-help-card"></div>');
+    $card.append($('<h2 class="help-title"></h2>').text('Section HTML gagal dimuat'));
+    $card.append(
+      $('<p class="form-desc" style="margin-bottom:0;"></p>').text(
+        'Jalankan melalui server lokal (VS Code Live Server atau "python3 -m http.server 8000") atau GitHub Pages agar file ./sections/*.html dapat dimuat oleh browser.'
+      )
+    );
+    $notice.append($card);
+    $('#main-content').empty().append($notice);
+  }
+
+  loadSections()
+    .then(initApp)
+    .catch(function (err) {
+      console.error('Gagal memuat section HTML:', err);
+      showLoadError();
+    });
 
   /* =======================================================
      1. STICKY NAV — hide on scroll-down, reveal on scroll-up
@@ -27,14 +91,15 @@ $(document).ready(function () {
         const currentY = window.scrollY;
         const $header = $('#header');
 
-        // Only hide after scrolling past 120px (avoid flickering near top)
-        if (currentY > lastScrollY && currentY > 120) {
-          $header.addClass('nav-hidden');
-          // Also close mobile menu if open when hiding
-          $('#nav-menu').removeClass('open');
-          $('#mobile-toggle').attr('aria-expanded', 'false');
-        } else {
-          $header.removeClass('nav-hidden');
+        if ($header.length) {
+          // Only hide after scrolling past 120px (avoid flickering near top)
+          if (currentY > lastScrollY && currentY > 120) {
+            $header.addClass('nav-hidden');
+            $('#nav-menu').removeClass('open');
+            $('#mobile-toggle').attr('aria-expanded', 'false');
+          } else {
+            $header.removeClass('nav-hidden');
+          }
         }
 
         lastScrollY = currentY;
@@ -47,10 +112,8 @@ $(document).ready(function () {
   /* =======================================================
      2. ACTIVE NAV LINK — highlight based on scroll position
      ======================================================= */
-  const $sections = $('section[id]');
-  const $navLinks = $('.nav-link');
-
   $(window).on('scroll.nav', function () {
+    if (!$sections.length) return;
     let current = '';
     $sections.each(function () {
       const sectionTop = $(this).offset().top - 100;
@@ -68,22 +131,20 @@ $(document).ready(function () {
   });
 
   /* =======================================================
-     3. MOBILE NAV TOGGLE
+     3. MOBILE NAV TOGGLE (Event Delegation)
      ======================================================= */
-  $('#mobile-toggle').on('click', function (e) {
+  $(document).on('click', '#mobile-toggle', function (e) {
     e.stopPropagation();
     const isOpen = $('#nav-menu').hasClass('open');
     $('#nav-menu').toggleClass('open');
-    $(this).attr('aria-expanded', !isOpen);
+    $(this).attr('aria-expanded', String(!isOpen));
   });
 
-  // Close on nav link / action click
   $(document).on('click', '.nav-link, .nav-action a', function () {
     $('#nav-menu').removeClass('open');
     $('#mobile-toggle').attr('aria-expanded', 'false');
   });
 
-  // Close on outside click
   $(document).on('click', function (e) {
     if (!$(e.target).closest('#header').length) {
       $('#nav-menu').removeClass('open');
@@ -122,9 +183,6 @@ $(document).ready(function () {
     }
   }
 
-  loadSavedReports();
-  updateTickerCount();
-
   /* =======================================================
      6. FILTER KATEGORI
      ======================================================= */
@@ -147,7 +205,7 @@ $(document).ready(function () {
   /* =======================================================
      6b. PENCARIAN CEPAT DI NAVBAR (QUICK SEARCH)
      ======================================================= */
-  $('#quick-filter-input').on('input', function () {
+  $(document).on('input', '#quick-filter-input', function () {
     const query = $(this).val().toLowerCase().trim();
     $('.btn-filter').removeClass('active');
     $('.btn-filter[data-category="all"]').addClass('active');
@@ -162,7 +220,7 @@ $(document).ready(function () {
     });
   });
 
-  $('#quick-filter-input').on('keydown', function (e) {
+  $(document).on('keydown', '#quick-filter-input', function (e) {
     if (e.key === 'Enter') {
       e.preventDefault();
       const target = $('#laporan-warga');
@@ -178,7 +236,6 @@ $(document).ready(function () {
      7. MODAL DETAIL (event delegation — works for dynamic cards)
      ======================================================= */
   $(document).on('click', '.report-card, .btn-detail', function (e) {
-    // Prevent double-fire when clicking btn-detail inside card
     e.stopPropagation();
     const $card = $(this).closest('.report-card').length
       ? $(this).closest('.report-card')
@@ -207,10 +264,9 @@ $(document).ready(function () {
     lucide.createIcons();
   });
 
-  // Close modal
-  $('#btn-modal-close, #btn-modal-dismiss').on('click', closeModal);
+  $(document).on('click', '#btn-modal-close, #btn-modal-dismiss', closeModal);
 
-  $('#modal-detail').on('click', function (e) {
+  $(document).on('click', '#modal-detail', function (e) {
     if ($(e.target).is('#modal-detail')) { closeModal(); }
   });
 
@@ -226,7 +282,7 @@ $(document).ready(function () {
   /* =======================================================
      8. FOTO UPLOAD & PREVIEW
      ======================================================= */
-  $('#photo-file').on('change', function (e) {
+  $(document).on('change', '#photo-file', function (e) {
     const file = e.target.files[0];
     if (!file) return;
 
@@ -251,7 +307,7 @@ $(document).ready(function () {
     reader.readAsDataURL(file);
   });
 
-  $('#btn-cancel-photo').on('click', function (e) {
+  $(document).on('click', '#btn-cancel-photo', function (e) {
     e.stopPropagation();
     resetPhotoInput();
   });
@@ -267,22 +323,21 @@ $(document).ready(function () {
   /* =======================================================
      9. FORM VALIDATION & SUBMIT
      ======================================================= */
-  // Real-time validation clear
-  $('#reporter-name, #street-location, #description').on('input', function () {
+  $(document).on('input', '#reporter-name, #street-location, #description', function () {
     if ($(this).val().trim() !== '') {
       $(this).removeClass('error');
       $(this).siblings('.err-text').hide();
     }
   });
 
-  $('#subdistrict, #damage-type').on('change', function () {
+  $(document).on('change', '#subdistrict, #damage-type', function () {
     if ($(this).val()) {
       $(this).removeClass('error');
       $(this).siblings('.err-text').hide();
     }
   });
 
-  $('#report-form').on('submit', function (e) {
+  $(document).on('submit', '#report-form', function (e) {
     e.preventDefault();
     let isValid = true;
 
@@ -292,7 +347,6 @@ $(document).ready(function () {
     const type        = $('#damage-type').val();
     const desc        = $('#description').val().trim();
 
-    // Validasi
     function validate($el, $err, condition) {
       if (!condition) {
         $el.addClass('error');
@@ -304,11 +358,11 @@ $(document).ready(function () {
       }
     }
 
-    validate($('#reporter-name'),  $('#err-name'),        name.length >= 3);
-    validate($('#subdistrict'),    $('#err-subdistrict'), !!subdistrict);
-    validate($('#street-location'),$('#err-street'),      street.length >= 5);
-    validate($('#damage-type'),    $('#err-type'),        !!type);
-    validate($('#description'),    $('#err-desc'),        desc.length >= 10);
+    validate($('#reporter-name'),   $('#err-name'),        name.length >= 3);
+    validate($('#subdistrict'),     $('#err-subdistrict'), !!subdistrict);
+    validate($('#street-location'), $('#err-street'),      street.length >= 5);
+    validate($('#damage-type'),     $('#err-type'),        !!type);
+    validate($('#description'),     $('#err-desc'),        desc.length >= 10);
 
     if (!uploadedPhotoBase64) {
       $('#err-photo').show();

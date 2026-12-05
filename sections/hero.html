@@ -1,60 +1,72 @@
-<!-- ==================== HERO SECTION ==================== -->
+<!-- ===== HERO SECTION (FULL-BLEED WITH SOFT DEPTH) ===== -->
 <section class="hero-section" id="beranda">
-  <div class="container">
-    <div class="hero-grid">
-      
+  <!-- Full-bleed background image -->
+  <div class="hero-bg">
+    <img src="https://imgs.search.brave.com/2tUPNl73E3ppqpIJCddch3IA47lgEm2h6h9L0ilnJQA/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9rYWJh/cmphd2EuY29tL3dw/LWNvbnRlbnQvdXBs/b2Fkcy8yMDI1LzAz/L0phbGFuLUJlcmx1/YmFuZy1kaS1KZW1i/YXRhbi1BcnRlcmkt/UG9yb25nLVNpZG9h/cmpvLU1lbWJhaGF5/YWthbi1QZW5nZ3Vu/YS1KYWxhbi5qcGc"
+         alt="Kondisi Jalan Rusak di Sidoarjo"
+         class="hero-bg-img"
+         loading="eager">
+  </div>
+
+  <!-- Deep navy gradient overlay -->
+  <div class="hero-overlay"></div>
+
+  <!-- Hero Content -->
+  <div class="hero-body">
+    <div class="container">
       <div class="hero-content">
-        <span class="section-label">Wilayah Kabupaten Sidoarjo</span>
+        <!-- <div class="hero-eyebrow">
+          <span class="pulse-dot"></span>
+          <span>Kabupaten Sidoarjo · Wilayah Tanggap Infrastruktur</span>
+        </div> -->
+
         <h1 class="hero-title">
-          Pelaporan Kerusakan Jalan di Wilayah Sidoarjo
+          Jalan Rusak?<br>
+          <em>Laporkan Segera.</em><br>
+          Sidoarjo Berbenah.
         </h1>
+
         <p class="hero-lead">
-          Media informasi dan pelaporan partisipatif masyarakat untuk mendokumentasikan jalan berlubang, aspal retak, atau jalan amblas di 18 kecamatan Sidoarjo agar dapat segera ditangani oleh instansi terkait.
+          Platform pelaporan partisipatif masyarakat untuk mendokumentasikan jalan berlubang, aspal retak, atau jalan amblas di 18 kecamatan Sidoarjo agar dapat segera ditangani secara transparan oleh instansi terkait.
         </p>
+
         <div class="hero-actions">
-          <a href="#formulir-lapor" class="btn btn-primary">
-            <span>Isi Formulir Laporan</span>
+          <a href="#formulir-lapor" class="btn btn-hero-primary">
+            <span>Buat Laporan Baru</span>
             <i data-lucide="edit-3" class="icon-inline"></i>
           </a>
-          <a href="#laporan-warga" class="btn btn-secondary">
-            <span>Lihat Laporan Warga</span>
+          <a href="#laporan-warga" class="btn btn-hero-secondary">
+            <span>Pantau Data Kerusakan</span>
             <i data-lucide="list" class="icon-inline"></i>
           </a>
         </div>
-
-        <!-- Metric Highlight Bar -->
-        <div class="hero-stats-row">
-          <div class="stat-box">
-            <span class="stat-val">18</span>
-            <span class="stat-desc">Kecamatan Terjangkau</span>
-          </div>
-          <div class="stat-divider"></div>
-          <div class="stat-box">
-            <span class="stat-val">Terbuka</span>
-            <span class="stat-desc">Transparan untuk Publik</span>
-          </div>
-          <div class="stat-divider"></div>
-          <div class="stat-box">
-            <span class="stat-val">Cepat</span>
-            <span class="stat-desc">Verifikasi Bukti Foto</span>
-          </div>
-        </div>
       </div>
-
-      <!-- Hero Image Card -->
-      <div class="hero-image-box">
-        <div class="hero-image-header">
-          <span class="header-tag">KONDISI JALAN SIDOARJO</span>
-          <span class="header-loc">KEC. PORONG</span>
-        </div>
-        <img src="https://imgs.search.brave.com/2tUPNl73E3ppqpIJCddch3IA47lgEm2h6h9L0ilnJQA/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9rYWJh/cmphd2EuY29tL3dw/LWNvbnRlbnQvdXBs/b2Fkcy8yMDI1LzAz/L0phbGFuLUJlcmx1/YmFuZy1kaS1KZW1i/YXRhbi1BcnRlcmkt/UG9yb25nLVNpZG9h/cmpvLU1lbWJhaGF5/YWthbi1QZW5nZ3Vu/YS1KYWxhbi5qcGc" 
-             alt="Jalan berlubang di Jembatan Arteri Porong Sidoarjo" 
-             class="hero-img">
-        <div class="hero-image-caption">
-          <strong>Dokumentasi Lapangan:</strong> Jalan berlubang di Jembatan Arteri Porong, Sidoarjo yang rawan membahayakan pengguna jalan terutama saat hujan.
-        </div>
-      </div>
-
     </div>
   </div>
+
+  <!-- Stat ticker capsule strip
+  <div class="hero-ticker">
+    <div class="container">
+      <div class="ticker-capsule">
+        <div class="ticker-inner">
+          <div class="ticker-item">
+            <span class="ticker-num">18</span>
+            <span class="ticker-label">Kecamatan<br>Terjangkau</span>
+          </div>
+          <div class="ticker-item">
+            <span class="ticker-num" id="ticker-report-count">3</span>
+            <span class="ticker-label">Laporan<br>Tercatat</span>
+          </div>
+          <div class="ticker-item">
+            <span class="ticker-num">Publik</span>
+            <span class="ticker-label">Akses Data<br>Terbuka</span>
+          </div>
+          <div class="ticker-item">
+            <span class="ticker-num">Gratis</span>
+            <span class="ticker-label">Tanpa Registrasi<br>Rumit</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div> -->
 </section>
