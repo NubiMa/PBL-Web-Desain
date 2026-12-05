@@ -1,0 +1,7 @@
+# AI agent skills & lockfile
+.agents/skills/
+skills-lock.json
+
+# Dokumentasi & catatan internal (kecuali README.md)
+*.md
+!README.md
