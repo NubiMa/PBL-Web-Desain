@@ -89,6 +89,7 @@ Sistem warna memadukan kanvas bersih netral dengan tipografi Slate Navy yang teg
 - **Transisi State**:
   - **Di dalam Hero Section**: Latar belakang transparan dengan bayangan kontras (`box-shadow: 0 4px 24px rgba(15, 23, 42, 0.5)`), tipografi putih, dan tombol CTA putih agar terbaca jelas di atas foto hero.
   - **Melewati Hero Section (`.scrolled`)**: Transisi halus ke latar putih (`--bg-surface: #FFFFFF`), border bawah `--border-subtle`, bayangan `--shadow-md`, dan tipografi gelap `--text-main`.
+  - **Mobile Drawer (`.menu-open`)**: Ketika menu hamburger dibuka di viewport `< 992px`, panel menu menempel menyatu penuh selebar navbar (`border-radius: 0 0 18px 18px`) dan latar navbar ikut berubah putih solid, lalu kembali transparan saat ditutup apabila masih berada di area hero.
 - **Elemen Internal**:
   - Logo civic brand di sisi kiri.
   - Menu navigasi links berbobot 600 dan tombol CTA pill "Lapor Sekarang" di sisi kanan (tanpa input pencarian navbar).

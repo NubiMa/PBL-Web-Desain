@@ -12,12 +12,29 @@
     <!-- Filter -->
     <div class="filter-wrapper">
       <span class="filter-title">Filter</span>
+
+      <!-- Desktop / Tablet Pill Bar (> 640px) -->
       <div class="filter-group">
         <button type="button" class="btn-filter active" data-category="all">Semua</button>
         <button type="button" class="btn-filter" data-category="Jalan Berlubang">Jalan Berlubang</button>
         <button type="button" class="btn-filter" data-category="Aspal Retak">Aspal Retak</button>
         <button type="button" class="btn-filter" data-category="Jalan Amblas">Jalan Amblas</button>
         <button type="button" class="btn-filter" data-category="Aspal Mengelupas">Aspal Mengelupas</button>
+      </div>
+
+      <!-- Mobile Button Dropdown (<= 640px) -->
+      <div class="filter-dropdown" id="filter-dropdown">
+        <button type="button" class="filter-dropdown-toggle" id="filter-dropdown-toggle" aria-expanded="false" aria-haspopup="listbox">
+          <span id="filter-dropdown-label">Semua</span>
+          <i data-lucide="chevron-down" class="icon-inline filter-chevron"></i>
+        </button>
+        <ul class="filter-dropdown-menu" id="filter-dropdown-menu" role="listbox" aria-label="Filter jenis kerusakan">
+          <li><button type="button" class="filter-dropdown-item active" data-category="all" role="option" aria-selected="true">Semua</button></li>
+          <li><button type="button" class="filter-dropdown-item" data-category="Jalan Berlubang" role="option" aria-selected="false">Jalan Berlubang</button></li>
+          <li><button type="button" class="filter-dropdown-item" data-category="Aspal Retak" role="option" aria-selected="false">Aspal Retak</button></li>
+          <li><button type="button" class="filter-dropdown-item" data-category="Jalan Amblas" role="option" aria-selected="false">Jalan Amblas</button></li>
+          <li><button type="button" class="filter-dropdown-item" data-category="Aspal Mengelupas" role="option" aria-selected="false">Aspal Mengelupas</button></li>
+        </ul>
       </div>
     </div>
 

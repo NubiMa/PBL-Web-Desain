@@ -124,22 +124,34 @@ $(document).ready(function () {
   /* =======================================================
      3. MOBILE NAV TOGGLE (Event Delegation)
      ======================================================= */
+  function closeMobileMenu() {
+    $('#nav-menu').removeClass('open');
+    $('#header').removeClass('menu-open');
+    $('#mobile-toggle').attr('aria-expanded', 'false');
+  }
+
   $(document).on('click', '#mobile-toggle', function (e) {
     e.stopPropagation();
-    const isOpen = $('#nav-menu').hasClass('open');
-    $('#nav-menu').toggleClass('open');
-    $(this).attr('aria-expanded', String(!isOpen));
+    const shouldOpen = !$('#nav-menu').hasClass('open');
+    $('#nav-menu').toggleClass('open', shouldOpen);
+    $('#header').toggleClass('menu-open', shouldOpen);
+    $(this).attr('aria-expanded', String(shouldOpen));
   });
 
-  $(document).on('click', '.nav-link, .nav-action a', function () {
-    $('#nav-menu').removeClass('open');
-    $('#mobile-toggle').attr('aria-expanded', 'false');
-  });
+  $(document).on('click', '.nav-link, .nav-action a', closeMobileMenu);
 
   $(document).on('click', function (e) {
     if (!$(e.target).closest('#header').length) {
-      $('#nav-menu').removeClass('open');
-      $('#mobile-toggle').attr('aria-expanded', 'false');
+      closeMobileMenu();
+    }
+    if (!$(e.target).closest('#filter-dropdown').length) {
+      closeFilterDropdown();
+    }
+  });
+
+  $(window).on('resize', function () {
+    if (window.innerWidth > 991) {
+      closeMobileMenu();
     }
   });
 
@@ -175,13 +187,27 @@ $(document).ready(function () {
   }
 
   /* =======================================================
-     6. FILTER KATEGORI
+     6. FILTER KATEGORI (Pill Bar & Mobile Dropdown)
      ======================================================= */
-  $(document).on('click', '.btn-filter', function () {
-    const selectedCategory = $(this).data('category');
+  function closeFilterDropdown() {
+    $('#filter-dropdown').removeClass('open');
+    $('#filter-dropdown-toggle').attr('aria-expanded', 'false');
+  }
 
+  function applyCategoryFilter(selectedCategory, labelText) {
     $('.btn-filter').removeClass('active');
-    $(this).addClass('active');
+    $('.btn-filter[data-category="' + selectedCategory + '"]').addClass('active');
+
+    $('.filter-dropdown-item')
+      .removeClass('active')
+      .attr('aria-selected', 'false');
+    $('.filter-dropdown-item[data-category="' + selectedCategory + '"]')
+      .addClass('active')
+      .attr('aria-selected', 'true');
+
+    if (labelText) {
+      $('#filter-dropdown-label').text(labelText);
+    }
 
     if (selectedCategory === 'all') {
       $('.report-card').show();
@@ -191,6 +217,23 @@ $(document).ready(function () {
         $(this).toggle(cardCategory === selectedCategory);
       });
     }
+
+    closeFilterDropdown();
+  }
+
+  $(document).on('click', '.btn-filter', function () {
+    applyCategoryFilter($(this).data('category'), $(this).text().trim());
+  });
+
+  $(document).on('click', '#filter-dropdown-toggle', function (e) {
+    e.stopPropagation();
+    const shouldOpen = !$('#filter-dropdown').hasClass('open');
+    $('#filter-dropdown').toggleClass('open', shouldOpen);
+    $(this).attr('aria-expanded', String(shouldOpen));
+  });
+
+  $(document).on('click', '.filter-dropdown-item', function () {
+    applyCategoryFilter($(this).data('category'), $(this).text().trim());
   });
 
   /* =======================================================
@@ -232,7 +275,11 @@ $(document).ready(function () {
   });
 
   $(document).on('keydown', function (e) {
-    if (e.key === 'Escape') { closeModal(); }
+    if (e.key === 'Escape') {
+      closeModal();
+      closeMobileMenu();
+      closeFilterDropdown();
+    }
   });
 
   function closeModal() {
