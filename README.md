@@ -1,21 +1,5 @@
 # Website Pelaporan dan Informasi Kerusakan Jalan di Wilayah Sidoarjo
 > **Tugas Akhir Praktikum Workshop Desain Web**  
-> **Politeknik Elektronika Negeri Surabaya (PENS) - 2026**
-
----
-
-## Identitas Praktikum & Pengembang
-
-| Data Mahasiswa | Keterangan |
-| :--- | :--- |
-| **Nama Lengkap** | Muhammad Fadhil Maulana Safa |
-| **NRP** | 3126500002 |
-| **Kelas** | 1 D3 IT A |
-| **Program Studi** | D3 Teknik Informatika |
-| **Institusi** | Politeknik Elektronika Negeri Surabaya (PENS) |
-| **Mata Kuliah** | Workshop Desain Web |
-| **Dosen Pengampu** | Wiratmoko Yuwono, ST.MT. |
-| **Tanggal Praktikum** | 9 November 2026 |
 
 ---
 
@@ -23,7 +7,7 @@
 
 Website ini merupakan platform informasi dan pelaporan kerusakan jalan berbasis web yang dirancang khusus untuk wilayah **Kabupaten Sidoarjo**. Platform ini hadir sebagai solusi partisipatif bagi masyarakat untuk melaporkan jalan berlubang, aspal retak, amblas, maupun kerusakan infrastruktur lainnya dengan cepat, transparan, dan mudah diakses dari perangkat apa pun.
 
-Dibangun dengan pendekatan desain **Editorial Brutalism & Modern Civic Minimalism**, antarmuka website ini memprioritaskan keterbacaan data, kontras visual tajam, batas geometri tegas (*zero border-radius*), serta performa muat halaman secepat kilat tanpa dependensi *framework* yang berat.
+Dibangun dengan pendekatan desain **Modern Minimalism**, antarmuka website ini memprioritaskan keterbacaan data, kontras visual tajam, serta performa muat halaman secepat kilat tanpa dependensi *framework* yang berat.
 
 ---
 
@@ -75,13 +59,7 @@ tugas-web-akhir/
 ├── assets/                      # Aset multimedia
 │   ├── images/                  # Foto dokumentasi kerusakan jalan
 │   └── icons/                   # Ikon SVG inline
-├── .agents/                     # Konfigurasi skills kecerdasan buatan
-├── DESIGN_SYSTEM.md             # Panduan lengkap token warna, tipografi, & komponen
-├── ARCHITECTURE.md              # Dokumentasi arsitektur data, alur kerja, & responsivitas
-├── PRODUCT.md                   # Spesifikasi kebutuhan produk, persona pengguna, & user story
-├── AGENTS.md                    # SOP dan pedoman agen AI (Guardrails & Skill Matrix)
-├── README.md                    # Dokumentasi utama proyek (Berkas ini)
-└── skills-lock.json             # Manifest integrasi skills repositori
+└── README.md                    # Dokumentasi utama proyek (Berkas ini)
 ```
 
 ---
@@ -103,43 +81,6 @@ Jalankan perintah berikut di terminal pada direktori proyek:
 python3 -m http.server 8000
 ```
 Buka peramban dan akses alamat `http://localhost:8000`.
-
----
-
-## Panduan Publikasi ke GitHub Pages
-
-Sesuai instruksi pada Bab 3.5 dokumen laporan praktikum, berikut langkah publikasi ke GitHub Pages:
-
-1. **Inisialisasi & Unggah Kode ke GitHub**:
-   ```bash
-   git init
-   git add .
-   git commit -m "feat: inisialisasi proyek web pelaporan jalan sidoarjo"
-   git branch -M main
-   git remote add origin https://github.com/<username-anda>/<nama-repo>.git
-   git push -u origin main
-   ```
-2. **Konfigurasi GitHub Pages**:
-   - Buka halaman repository di GitHub.
-   - Masuk ke tab **Settings** → menu **Pages** (di bilah navigasi kiri).
-   - Pada bagian **Build and deployment**:
-     - *Source*: Pilih **Deploy from a branch**.
-     - *Branch*: Pilih **main** dan folder **/(root)**.
-     - Klik tombol **Save**.
-3. **Pengujian Akses Publik**:
-   - Tunggu proses GitHub Actions selesai (sekitar 1-2 menit).
-   - Akses URL publik yang diterbitkan (format: `https://<username-anda>.github.io/<nama-repo>/`).
-   - Lakukan pengujian di perangkat desktop, tablet, dan smartphone.
-
----
-
-## Indeks Dokumentasi Teknis
-
-Untuk mempelajari detail spesifikasi desain, sistem, dan arsitektur lebih mendalam, silakan merujuk pada dokumen berikut:
-- [DESIGN_SYSTEM.md](file:///home/nubi/tugas/tugas-web-akhir/DESIGN_SYSTEM.md): Sistem token warna monokromatik, aturan geometri `0px`, tipografi fluida, dan komponen.
-- [ARCHITECTURE.md](file:///home/nubi/tugas/tugas-web-akhir/ARCHITECTURE.md): Arsitektur Jamstack statis, aliran data `localStorage`, event delegation jQuery, dan strategi responsif.
-- [PRODUCT.md](file:///home/nubi/tugas/tugas-web-akhir/PRODUCT.md): Visi inisiatif pelaporan jalan Sidoarjo, persona pengguna, dan prioritas fitur (MoSCoW).
-- [AGENTS.md](file:///home/nubi/tugas/tugas-web-akhir/AGENTS.md): Pedoman operasional AI Assistant, *guardrails* anti-bloat, dan integrasi tiga skills.
 
 ---
 
