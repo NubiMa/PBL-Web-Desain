@@ -1,8 +1,4 @@
 /**
- * LAPOR KERUSAKAN JALAN SIDOARJO — APP CONTROLLER
- * Tugas Akhir Workshop Desain Web - PENS 2026
- * Muhammad Fadhil Maulana Safa (NRP: 3126500002)
- *
  * Stack: jQuery 3.7.1 + Lucide Icons — zero external frameworks.
  * Catatan: Jalankan via HTTP server (VS Code Live Server / python3 -m http.server / GitHub Pages)
  * agar pemuatan berkas HTML per section (`./sections/*.html`) tidak terblokir CORS browser.
@@ -48,6 +44,7 @@ $(document).ready(function () {
     $sections = $('section[id]');
     $navLinks = $('.nav-link');
 
+    updateNavbarState();
     loadSavedReports();
     updateTickerCount();
 
@@ -80,29 +77,23 @@ $(document).ready(function () {
     });
 
   /* =======================================================
-     1. STICKY NAV — hide on scroll-down, reveal on scroll-up
+     1. STICKY NAVBAR — transparan di hero -> putih saat melewati hero
      ======================================================= */
-  let lastScrollY = window.scrollY;
   let ticking = false;
+
+  function updateNavbarState() {
+    const $header = $('#header');
+    const $hero = $('#beranda');
+    if (!$header.length || !$hero.length) return;
+
+    const triggerPoint = $hero.offset().top + $hero.outerHeight() - $header.outerHeight();
+    $header.toggleClass('scrolled', window.scrollY >= triggerPoint);
+  }
 
   $(window).on('scroll', function () {
     if (!ticking) {
       window.requestAnimationFrame(function () {
-        const currentY = window.scrollY;
-        const $header = $('#header');
-
-        if ($header.length) {
-          // Only hide after scrolling past 120px (avoid flickering near top)
-          if (currentY > lastScrollY && currentY > 120) {
-            $header.addClass('nav-hidden');
-            $('#nav-menu').removeClass('open');
-            $('#mobile-toggle').attr('aria-expanded', 'false');
-          } else {
-            $header.removeClass('nav-hidden');
-          }
-        }
-
-        lastScrollY = currentY;
+        updateNavbarState();
         ticking = false;
       });
       ticking = true;
@@ -199,36 +190,6 @@ $(document).ready(function () {
         const cardCategory = $(this).data('category');
         $(this).toggle(cardCategory === selectedCategory);
       });
-    }
-  });
-
-  /* =======================================================
-     6b. PENCARIAN CEPAT DI NAVBAR (QUICK SEARCH)
-     ======================================================= */
-  $(document).on('input', '#quick-filter-input', function () {
-    const query = $(this).val().toLowerCase().trim();
-    $('.btn-filter').removeClass('active');
-    $('.btn-filter[data-category="all"]').addClass('active');
-
-    $('.report-card').each(function () {
-      const title = ($(this).data('title') || $(this).find('.report-title').text() || '').toLowerCase();
-      const loc = ($(this).data('location') || '').toLowerCase();
-      const desc = ($(this).data('desc') || $(this).find('.report-desc').text() || '').toLowerCase();
-      const reporter = ($(this).data('reporter') || '').toLowerCase();
-      const match = !query || title.includes(query) || loc.includes(query) || desc.includes(query) || reporter.includes(query);
-      $(this).toggle(match);
-    });
-  });
-
-  $(document).on('keydown', '#quick-filter-input', function (e) {
-    if (e.key === 'Enter') {
-      e.preventDefault();
-      const target = $('#laporan-warga');
-      if (target.length) {
-        $('html, body').animate({
-          scrollTop: target.offset().top - 90
-        }, 350);
-      }
     }
   });
 

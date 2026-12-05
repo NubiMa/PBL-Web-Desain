@@ -84,28 +84,27 @@ Sistem warna memadukan kanvas bersih netral dengan tipografi Slate Navy yang teg
 
 ## 4. Spesifikasi Komponen Inti (Minicom Style)
 
-### 4.1 Floating Capsule Navbar (`.site-header`)
-- **Penempatan**: Melayang dengan jarak `16px` dari tepi atas viewport, lebar maksimal `1160px`, margin horizontal otomatis.
-- **Visual**: Kapsul melengkung penuh (`border-radius: 9999px`), latar putih semi-transparan (`background: rgba(255, 255, 255, 0.92)`), `backdrop-filter: blur(16px)`, border `1px solid rgba(226, 232, 240, 0.8)`, dan bayangan lembut `--shadow-float`.
+### 4.1 Pinned Top Navbar (`.site-header`)
+- **Penempatan**: Menempel penuh di tepi atas layar (`position: fixed; top: 0; width: 100%;`), selaras dengan lebar container (`--container-max: 1340px`, `--container-pad: clamp(16px, 2.5vw, 28px)`).
+- **Transisi State**:
+  - **Di dalam Hero Section**: Latar belakang transparan dengan bayangan kontras (`box-shadow: 0 4px 24px rgba(15, 23, 42, 0.5)`), tipografi putih, dan tombol CTA putih agar terbaca jelas di atas foto hero.
+  - **Melewati Hero Section (`.scrolled`)**: Transisi halus ke latar putih (`--bg-surface: #FFFFFF`), border bawah `--border-subtle`, bayangan `--shadow-md`, dan tipografi gelap `--text-main`.
 - **Elemen Internal**:
   - Logo civic brand di sisi kiri.
-  - Quick Search pill di bagian tengah (`border-radius: 9999px`, latar `#F1F5F9`).
-  - Menu navigasi links berbobot 600.
-  - Tombol CTA pill "Lapor Sekarang" berlatar gelap solid dengan transisi hover halus.
+  - Menu navigasi links berbobot 600 dan tombol CTA pill "Lapor Sekarang" di sisi kanan (tanpa input pencarian navbar).
 
 ### 4.2 Hero Section
-- Format full-bleed dengan foto kondisi jalan berkualitas tinggi bergradien navy-slate lembut di atasnya.
-- Penanda civic pill: `Wilayah Tanggap Sidoarjo` dengan titik hijau aktif.
+- Format full-bleed memenuhi seluruh tinggi viewport (`min-height: 100vh` / `100dvh`) dengan foto kondisi jalan berkualitas tinggi dan gradien navy-slate lembut di atasnya.
+- Konten hero (`h1`, deskripsi lead, dan tombol CTA) terpusat di tengah layar pada sumbu X (`margin-inline: auto; text-align: center;`).
 - Tombol aksi utama pill berlatar putih solid dan tombol sekunder pill berbingkai tipis semi-transparan.
-- Ticker bar metrik berbentuk kartu kaca melayang dengan metrik informatif (18 Kecamatan, Laporan Tercatat, Akses Terbuka, Layanan Gratis).
 
 ### 4.3 Feature Strip (Bagaimana Ini Bekerja)
 - Disusun dalam 4 kartu modular putih melayang dengan `border-radius: 16px`, bayangan halus `--shadow-sm`, ikon berlatar lingkaran lembut, dan judul informatif.
 
-### 4.4 Kartu Katalog Kerusakan & Laporan Warga
-- **Foto Dominan**: Rasio 4:3 dengan sudut melengkung `14px` di dalam frame kartu `18px`.
-- **Floating Badge**: Status bahaya/proses berbentuk pill `9999px` di sudut kanan atas foto.
-- **Bilah Info Ringkas**: Panel putih bersih yang memuat nama jalan, kecamatan, tanggal, nama pelapor, dan tombol aksi "Lihat Detail" pill.
+### 4.4 Ritme Section Selang-Seling & Kartu Katalog/Laporan
+- **Alternating Section Background**: Latar section bergantian antara Putih bersih (`--bg-surface: #FFFFFF` pada `#tentang` dan `#formulir-lapor`) dan Slate Navy Gelap (`--bg-dark: #0F172A` pada `#katalog` dan `#laporan-warga`) dengan teks header section diinversi menjadi putih (`--text-on-dark`) dan slate terang (`--text-subtle`).
+- **Kartu Independen**: Seluruh kartu (`.feature-card`, `.damage-card`, `.report-card`) tetap menggunakan latar terang (`#FFFFFF` / `#F8F9FA`) dan tidak terdampak inversi warna section.
+- **Tag & Badge Minimalis**: Foto kartu dibiarkan bersih tanpa label menumpuk di atas gambar. Kategori dan status ditampilkan di dalam badan kartu menggunakan pill ringan ber-dot indikator `6px` (`.damage-severity`, `.badge`) dengan kontras teks tinggi.
 
 ### 4.5 Formulir Pelaporan Modern
 - Wadah formulir berbentuk kartu putih lapang (`border-radius: 20px`, `--shadow-md`).
